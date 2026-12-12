@@ -1,0 +1,3 @@
+{"id":"gate-128-C-1","modulus_bits":128,"task":"factor","input":{"a":null,"b":null,"c":"266438201857070672888542576407774080057"}}
+{"id":"gate-128-C-2","modulus_bits":128,"task":"factor","input":{"a":null,"b":null,"c":"241011194686134565481897934465344230993"}}
+{"id":"gate-128-C-3","modulus_bits":128,"task":"factor","input":{"a":null,"b":null,"c":"247296718624406989810815189122122353803"}}

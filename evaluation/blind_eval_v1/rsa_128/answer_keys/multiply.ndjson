@@ -1,0 +1,128 @@
+{"id":"128-multiply-0001","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0002","label":"RSA","target":{"a":"13285235375615025013","b":"17966316257787821431","c":"238686740317450118409312387851842453603"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0003","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0004","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0005","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0006","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0007","label":"RSA","target":{"a":"13444270092258122603","b":"14797805916288209609","c":"198945699511393880280306826790484692227"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0008","label":"RSA","target":{"a":"16080793784115061933","b":"17064454291148352679","c":"274409970494414025078632621585011468507"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0009","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0010","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0011","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0012","label":"RSA","target":{"a":"12811078576408989689","b":"15184828001169461237","c":"194534024692237425880509948099618185293"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0013","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0014","label":"RSA","target":{"a":"15965937804717676469","b":"16299972762275967097","c":"260244351341090275051478827457735140493"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0015","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0016","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0017","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0018","label":"RSA","target":{"a":"13766382723576775493","b":"16682079084446892409","c":"229651885301471172058494294708518932637"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0019","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0020","label":"RSA","target":{"a":"15677498193961150669","b":"17624277085597894501","c":"276304572179331883075495923257627571169"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0021","label":"RSA","target":{"a":"13485662571606958283","b":"14083198217924319361","c":"189921259095983808726788341834296217163"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0022","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0023","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0024","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0025","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0026","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0027","label":"RSA","target":{"a":"12287829719131609249","b":"16864405264977470033","c":"207226940210469737848684641559963135217"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0028","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0029","label":"RSA","target":{"a":"14566244736715433549","b":"14805764256387583403","c":"215664385672655131587314431321541787247"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0030","label":"RSA","target":{"a":"12428522848666368803","b":"16642228569207508879","c":"206838318025123735286729577742311101837"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0031","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0032","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0033","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0034","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0035","label":"RSA","target":{"a":"15672992009170294121","b":"16529904263244696361","c":"259073057430184103994307787423708393681"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0036","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0037","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0038","label":"RSA","target":{"a":"15002447211372967831","b":"15356548670550779387","c":"230385810778817796697675697420328899597"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0039","label":"RSA","target":{"a":"16567072307539066679","b":"17264137877858610953","c":"286016220549807663452548527608986735087"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0040","label":"RSA","target":{"a":"12211374476178147973","b":"14915021252351530637","c":"182132909832620117003552167878428948801"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0041","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0042","label":"RSA","target":{"a":"11993211247633767103","b":"18086254953175068797","c":"216912276331991166861972323862300385091"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0043","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0044","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0045","label":"RSA","target":{"a":"15837683277270023443","b":"17698647199320762743","c":"280305568778984379506898648428250984149"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0046","label":"RSA","target":{"a":"16106814732579624731","b":"16710029502141533839","c":"269145349366933429142262566623357772309"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0047","label":"RSA","target":{"a":"10601537561499701683","b":"16733634025012781663","c":"177402249656562443390391495036512638829"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0048","label":"RSA","target":{"a":"15517046465825529389","b":"17215276532041071137","c":"267130245869717078838161285083633145293"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0049","label":"RSA","target":{"a":"14049211682282697187","b":"18138268914104536523","c":"254828379524422546687194158784990860801"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0050","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0051","label":"RSA","target":{"a":"12653222264187673507","b":"17743716729917601629","c":"224515191576432697363463676174743342903"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0052","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0053","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0054","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0055","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0056","label":"RSA","target":{"a":"12417803099436121939","b":"16972081684130413733","c":"210755968541077687946748900133108188287"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0057","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0058","label":"RSA","target":{"a":"15135404465433810043","b":"18239987055832238183","c":"276069581534298151654931713741953471869"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0059","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0060","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0061","label":"RSA","target":{"a":"12426346440127867399","b":"14286455554764284149","c":"177528446124990159286791390632229558451"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0062","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0063","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0064","label":"RSA","target":{"a":"11069294197088402777","b":"17432625816918893239","c":"192966863795233781882742757829094124703"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0065","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0066","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0067","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0068","label":"RSA","target":{"a":"14608951163764155049","b":"17237841750709298167","c":"251826788304806941339375927746559495183"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0069","label":"RSA","target":{"a":"12471983949120375091","b":"15237735152277259031","c":"190044788240149289187936567332087196821"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0070","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0071","label":"RSA","target":{"a":"13492974456281639953","b":"17314443943204269541","c":"233623349850375562885237029838926571573"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0072","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0073","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0074","label":"RSA","target":{"a":"10294230520120623589","b":"17472140084861614639","c":"179862237713405375637819354806091119371"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0075","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0076","label":"RSA","target":{"a":"16324305384018328381","b":"17154917602002075559","c":"280042113772753273092791610059636139979"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0077","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0078","label":"RSA","target":{"a":"12957988090380832117","b":"16444134623471428177","c":"213082900607561855373746033811660360709"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0079","label":"RSA","target":{"a":"13039477480812988297","b":"15193753584963200509","c":"198118607720149263517906914509481443173"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0080","label":"RSA","target":{"a":"12769111376201187877","b":"14529388108664704967","c":"185527374987592745111494701889142085059"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0081","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0082","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0083","label":"RSA","target":{"a":"12671559586610305879","b":"16617355610583221107","c":"210567811791398368291735956162358988053"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0084","label":"RSA","target":{"a":"16542070771337603369","b":"17086853361618937801","c":"282651937567368303498480643266819051569"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0085","label":"RSA","target":{"a":"9715387668016216369","b":"17539300671185580193","c":"170401105446464932518183152959888779217"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0086","label":"RSA","target":{"a":"13155623928568349243","b":"17234137559298179719","c":"226725832463341661033705704286571602717"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0087","label":"RSA","target":{"a":"11143268838625998871","b":"18394112325837710719","c":"204970538694693757649312865561318598249"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0088","label":"RSA","target":{"a":"14173295108451205091","b":"16039226538681395587","c":"227328691044033777513795242511839333417"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0089","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0090","label":"RSA","target":{"a":"13032001649730186817","b":"16192237829251487251","c":"211017270103628920891382609867323770067"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0091","label":"RSA","target":{"a":"13781533964070433553","b":"15611233698347526607","c":"215146747434817323265852126675693044671"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0092","label":"RSA","target":{"a":"13264655657071732141","b":"15514742682681529061","c":"205797719293843806098096377777699249601"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0093","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0094","label":"RSA","target":{"a":"14912193020531797063","b":"17631978462818561927","c":"262931466171409923055653315474662220401"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0095","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0096","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0097","label":"RSA","target":{"a":"16915037025428746283","b":"17029089087384676363","c":"288047672422436419746879382256794208729"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0098","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0099","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0100","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0101","label":"RSA","target":{"a":"14517204701128955893","b":"17463809154161968987","c":"253525692352419030998149139264356890391"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0102","label":"RSA","target":{"a":"13713842187636687011","b":"14466575855261117197","c":"198392338274526195857660759171678628167"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0103","label":"RSA","target":{"a":"12144235231999804499","b":"17120921595771409649","c":"207920499247673468120397658661642210851"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0104","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0105","label":"RSA","target":{"a":"11357189590162616521","b":"17434446030433146397","c":"198006308967087282409985705620163824837"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0106","label":"RSA","target":{"a":"12359197559036817127","b":"18242562433354055969","c":"225463433096886187452728404985575781063"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0107","label":"RSA","target":{"a":"14677864462421355661","b":"18262321034237061043","c":"268051872909758175917149514352470614423"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0108","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0109","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0110","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0111","label":"RSA","target":{"a":"12081998621203440653","b":"14645314264171477339","c":"176944666746810871214624009372820862367"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0112","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0113","label":"RSA","target":{"a":"14138464183488928453","b":"17199990924311573159","c":"243181455639713805995143361651626193027"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0114","label":"RSA","target":{"a":"11668886157210900539","b":"17297779811088357487","c":"201845823388091120869583460229632985493"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0115","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0116","label":"RSA","target":{"a":"10490777481836111387","b":"16936086432740856467","c":"177672714179027852850287659339191289729"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0117","label":"RSA","target":{"a":"11215604219234601323","b":"17661887960802683027","c":"198088745132827380666422972493083844721"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0118","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0119","label":"RSA","target":{"a":"9475889310475564099","b":"18417641915101010209","c":"174523536147472359492723612204032886691"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0120","label":"RSA","target":{"a":"16133498654096223167","b":"16630803679065667447","c":"268313048772744462333541066460719144649"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0121","label":"RSA","target":{"a":"12863631026565051247","b":"13656595971693047077","c":"175673411658733974711756143954088555019"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0122","label":"RSA","target":{"a":"14921482263988641379","b":"17723891120338529167","c":"264466727000997133679356003343494601293"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0123","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0124","label":"RSA","target":{"a":"11954144516768663563","b":"16663094969644847153","c":"199193045363775450011667748005215386139"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0125","label":"RSA","target":{"a":"10531250683175558549","b":"18125987051365963697","c":"190889313517929133252915052105631995653"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0126","label":"RSA","target":{"a":"10345396488856863157","b":"16654916840527653803","c":"172301718204197830343983034847441636071"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-multiply-0127","label":"not RSA","target":null,"negative_reason":"odd_composite_operand","negative_evidence":{"field":"a","divisor":"3"}}
+{"id":"128-multiply-0128","label":"RSA","target":{"a":"16186886582409779791","b":"16303881124315652249","c":"263909074612389106321527135914623899959"},"negative_reason":null,"negative_evidence":null}

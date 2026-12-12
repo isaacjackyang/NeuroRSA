@@ -1,0 +1,128 @@
+{"id":"128-factor-0001","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"16864609318743523213"}}
+{"id":"128-factor-0002","label":"RSA","target":{"a":"15227388446246271307","b":"15914503688205868793","c":"242336329589529718551470945470722622451"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0003","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"18345853887027984679"}}
+{"id":"128-factor-0004","label":"RSA","target":{"a":"15244917960164359097","b":"15297778554513378163","c":"233213379036318166886716291589290198811"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0005","label":"RSA","target":{"a":"14691590309582224369","b":"16927180129543479833","c":"248687195559753769678512529200832650377"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0006","label":"RSA","target":{"a":"12553754953900552957","b":"17943997505461440239","c":"225264547576965719964803677423710236723"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0007","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3972905689499","3500695157017","15316873481725"]}}
+{"id":"128-factor-0008","label":"RSA","target":{"a":"13666064011844137613","b":"17871602544643065923","c":"244234464369328715963530520758242861799"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0009","label":"RSA","target":{"a":"11604893583421361563","b":"18029912681594216401","c":"209235217988280156310148315137485594763"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0010","label":"RSA","target":{"a":"15211967532184160369","b":"17448696133968035579","c":"265428999068869037872169247894433768651"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0011","label":"RSA","target":{"a":"9684547540421964521","b":"17684560437330918419","c":"171266966286796727214701030769163412299"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0012","label":"RSA","target":{"a":"11815213549730859461","b":"17633280395774347349","c":"208340973458356600950254537782116918889"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0013","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"17943997505461440239"}}
+{"id":"128-factor-0014","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"17439104503649830871"}}
+{"id":"128-factor-0015","label":"RSA","target":{"a":"13368520024713049369","b":"17706845308094966239","c":"236714316075763860333593196004795253191"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0016","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4106200283183","3965288807361","16285023422237"]}}
+{"id":"128-factor-0017","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"15389602846512312809"}}
+{"id":"128-factor-0018","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"16995591766837139983"}}
+{"id":"128-factor-0019","label":"RSA","target":{"a":"12432938371740172423","b":"16243523796223448041","c":"201954730298341100405182548996921573343"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0020","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4157507986383","4220775819153","11145452281991"]}}
+{"id":"128-factor-0021","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"17681482052553874231"}}
+{"id":"128-factor-0022","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"13623582145956832367"}}
+{"id":"128-factor-0023","label":"RSA","target":{"a":"9647286518973141023","b":"17737653961323818939","c":"171120229939289810604030427998565234597"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0024","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"15338955111242602667"}}
+{"id":"128-factor-0025","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"18070559524316996819"}}
+{"id":"128-factor-0026","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3965151007263","3588823046577","15435897017775"]}}
+{"id":"128-factor-0027","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3708609308371","3602810737143","16681240030049"]}}
+{"id":"128-factor-0028","label":"RSA","target":{"a":"10330355941954958807","b":"16508413348143497959","c":"170537785923242740177683014894733574913"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0029","label":"RSA","target":{"a":"12648501851670550841","b":"15626298968622268987","c":"197649271439376388117016490017561068067"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0030","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4060563309253","4092693111289","13467617324169"]}}
+{"id":"128-factor-0031","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4285004988635","3724554222255","11475787796337"]}}
+{"id":"128-factor-0032","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"14153050945770867439"}}
+{"id":"128-factor-0033","label":"RSA","target":{"a":"15541076468714301811","b":"18266859821149921427","c":"283886665323775783640729204813813804297"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0034","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3868541160489","3475042994903","14672974721947"]}}
+{"id":"128-factor-0035","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3640256308215","3843920457605","15593113648171"]}}
+{"id":"128-factor-0036","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4320891125063","4387583365389","13638432501881"]}}
+{"id":"128-factor-0037","label":"RSA","target":{"a":"15845585243084952877","b":"16596651475358041057","c":"262983655702557486805585282043876270989"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0038","label":"RSA","target":{"a":"13093391234435752157","b":"14153050945770867439","c":"185311433193878907576129175240305315923"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0039","label":"RSA","target":{"a":"16699747576535819183","b":"18162443597669447077","c":"303308223454148853763177859188859878091"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0040","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3083919018111","4052488797929","17317908155041"]}}
+{"id":"128-factor-0041","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4190264465273","2969948060397","14385491390509"]}}
+{"id":"128-factor-0042","label":"RSA","target":{"a":"11762268339716984249","b":"18352786078958279087","c":"215870394642129578750825482926525100663"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0043","label":"RSA","target":{"a":"14651007810091563809","b":"15171237297859757207","c":"222273916139695735398695693587688121463"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0044","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"18352786078958279087"}}
+{"id":"128-factor-0045","label":"RSA","target":{"a":"13199956503231404611","b":"13490368324569539191","c":"178072275096888636954347545031942609701"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0046","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4257705278037","3959486410993","10286271021273"]}}
+{"id":"128-factor-0047","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"16680367910993297677"}}
+{"id":"128-factor-0048","label":"RSA","target":{"a":"15048880412182819723","b":"16519977934426624939","c":"248607172347085234285725782603172871897"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0049","label":"RSA","target":{"a":"15082762020556801537","b":"15204330050409485159","c":"229323291832326662545042149995909889383"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0050","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"17537119154459443883"}}
+{"id":"128-factor-0051","label":"RSA","target":{"a":"13445659652947091891","b":"13614429581904785713","c":"183054986527306522424602694758874953283"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0052","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["2741493011759","3874992308055","16652664394975"]}}
+{"id":"128-factor-0053","label":"RSA","target":{"a":"10730157707081303263","b":"16460014861193095067","c":"176618555321503877165597222071016303621"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0054","label":"RSA","target":{"a":"13014571550868340301","b":"16283120330116291271","c":"211917834607697382175742339777263812571"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0055","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"16636093288845270577"}}
+{"id":"128-factor-0056","label":"RSA","target":{"a":"13749530616864533317","b":"16315635828152756413","c":"224332334352798249786810784892423911921"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0057","label":"RSA","target":{"a":"15169280306351127337","b":"15338955111242602667","c":"232680909688976378285279329937412807779"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0058","label":"RSA","target":{"a":"14957474789493140959","b":"15673206545121186661","c":"234431591769169040537936728290223547899"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0059","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"16460014861193095067"}}
+{"id":"128-factor-0060","label":"RSA","target":{"a":"13206318219527419841","b":"17537119154459443883","c":"231600776207561053444714058710720282603"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0061","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3914436561407","3938383791839","12353738868881"]}}
+{"id":"128-factor-0062","label":"RSA","target":{"a":"12245060385245722997","b":"17874687626527270793","c":"218876629354230980523560932986486526621"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0063","label":"RSA","target":{"a":"11540324160792312287","b":"16337013394009674661","c":"188534430386077464209035547190782859707"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0064","label":"RSA","target":{"a":"15830207475924744311","b":"18133169539554438389","c":"287051836007265524127076214150027754979"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0065","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4381747638733","3104602125501","14317008759627"]}}
+{"id":"128-factor-0066","label":"RSA","target":{"a":"13024480872835111789","b":"16404281794382233261","c":"213657254463528643281103360560409013929"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0067","label":"RSA","target":{"a":"12731670080476504921","b":"14395274454341695961","c":"183275885070589915679759954820902324081"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0068","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3207466153595","4096867610691","13321290939737"]}}
+{"id":"128-factor-0069","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"16596651475358041057"}}
+{"id":"128-factor-0070","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4162585871837","2863417130467","16989737353569"]}}
+{"id":"128-factor-0071","label":"RSA","target":{"a":"12877407267835521739","b":"17745870872670955513","c":"228520806549803655114543397296013397107"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0072","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"15204330050409485159"}}
+{"id":"128-factor-0073","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3691583747853","4112825931313","17249634001989"]}}
+{"id":"128-factor-0074","label":"RSA","target":{"a":"13341218732710056917","b":"14272250750500347043","c":"190409219070510398709123622104782646431"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0075","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"18029917958393859761"}}
+{"id":"128-factor-0076","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"15074098007417921911"}}
+{"id":"128-factor-0077","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"15171237297859757207"}}
+{"id":"128-factor-0078","label":"RSA","target":{"a":"13459700223968943389","b":"18326846760364784717","c":"246673863445126397426423417270945385913"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0079","label":"RSA","target":{"a":"14028208371597156731","b":"16799411457299670583","c":"235665644443196429556548067665721144173"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0080","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"17459705888998816307"}}
+{"id":"128-factor-0081","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3399349129527","4029725445701","12714688976209"]}}
+{"id":"128-factor-0082","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3055084847163","3765318440209","16491063000361"]}}
+{"id":"128-factor-0083","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3003108347753","4095229562531","15209574535891"]}}
+{"id":"128-factor-0084","label":"RSA","target":{"a":"14246097198095012353","b":"18310479958297103513","c":"260852877229671244993462406251854696089"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0085","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4293094431083","2981828005161","13493792156547"]}}
+{"id":"128-factor-0086","label":"RSA","target":{"a":"16169601406642765519","b":"17681482052553874231","c":"285902517068503937644523745031549440889"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0087","label":"RSA","target":{"a":"13601287124385636187","b":"14864024983014797047","c":"202169871618025583694756888925783939789"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0088","label":"RSA","target":{"a":"14876115765924777233","b":"18127040575698295961","c":"269659954097703570855140922346628655913"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0089","label":"RSA","target":{"a":"10690245305919854501","b":"18345853887027984679","c":"196121678398892429890962719314937190179"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0090","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4161263157897","2505258726001","16910695530235"]}}
+{"id":"128-factor-0091","label":"RSA","target":{"a":"12305953760662865029","b":"16966531393343536331","c":"208789350805320450208244128177010868599"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0092","label":"RSA","target":{"a":"10087588054512665327","b":"17439104503649830871","c":"175918502272416057506370828270975909817"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0093","label":"RSA","target":{"a":"15975639393331348699","b":"17371962619721177843","c":"277528210367097304638110813320025676257"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0094","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3923122391207","3074528160299","16588682505167"]}}
+{"id":"128-factor-0095","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"16927180129543479833"}}
+{"id":"128-factor-0096","label":"RSA","target":{"a":"14523653300479659859","b":"15074098007417921911","c":"218930973277189165766627717677903270549"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0097","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"17874687626527270793"}}
+{"id":"128-factor-0098","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3238715727179","3879734235307","16083858083069"]}}
+{"id":"128-factor-0099","label":"RSA","target":{"a":"11149076399977388177","b":"15389602846512312809","c":"171579857901075262072633975015442259193"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0100","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"15297778554513378163"}}
+{"id":"128-factor-0101","label":"RSA","target":{"a":"14087386260908028557","b":"16636093288845270577","c":"234359072032463123775599627258307867389"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0102","label":"RSA","target":{"a":"14269763217275360611","b":"17459705888998816307","c":"249145868879281309175643391855572283577"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0103","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4210506282661","4127734567949","11973702734785"]}}
+{"id":"128-factor-0104","label":"RSA","target":{"a":"13675237568686791437","b":"16369044137966204677","c":"223850567359007736659117941503552950849"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0105","label":"RSA","target":{"a":"11251595614302560809","b":"15457928874057689651","c":"173926364725548422725764144407477487659"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0106","label":"RSA","target":{"a":"12426614931087278783","b":"15452412476146035601","c":"192021179597395675091176201048529953583"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0107","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"18266859821149921427"}}
+{"id":"128-factor-0108","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"16243523796223448041"}}
+{"id":"128-factor-0109","label":"RSA","target":{"a":"13486891417939474583","b":"13623582145956832367","c":"183739773125898652858539134262988227961"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0110","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"17633280395774347349"}}
+{"id":"128-factor-0111","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"16519977934426624939"}}
+{"id":"128-factor-0112","label":"RSA","target":{"a":"11748817567236942121","b":"16995591766837139983","c":"199678107115803729821193010770145923943"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0113","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3130740968781","4380716084245","16974517263803"]}}
+{"id":"128-factor-0114","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"17745870872670955513"}}
+{"id":"128-factor-0115","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4187313589787","3128558646533","17395536597531"]}}
+{"id":"128-factor-0116","label":"RSA","target":{"a":"13871368560362808137","b":"18070559524316996819","c":"250663391253775491184261666453336316203"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0117","label":"RSA","target":{"a":"12390511585656653179","b":"18073916442244247041","c":"223945071075817621049892524698933993339"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0118","label":"RSA","target":{"a":"12207045149353550389","b":"15244300220327340889","c":"186087861059836126064066314539641555821"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0119","label":"RSA","target":{"a":"12838039186371259519","b":"18297903625547100547","c":"234909203773218418409797007402923856893"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0120","label":"RSA","target":{"a":"15237467499753147557","b":"15984288066126271939","c":"243560069914291159007935466725375503023"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0121","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"15457928874057689651"}}
+{"id":"128-factor-0122","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4387693298789","4341702476279","10672226916401"]}}
+{"id":"128-factor-0123","label":"RSA","target":{"a":"13355624564229061957","b":"18029917958393859761","c":"240800815176159731702881911297638212277"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0124","label":"not RSA","target":null,"negative_reason":"prime_square","negative_evidence":{"root":"14864024983014797047"}}
+{"id":"128-factor-0125","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["3892507037897","3105757237413","14165392874145"]}}
+{"id":"128-factor-0126","label":"not RSA","target":null,"negative_reason":"product_of_three_nontrivial_integers","negative_evidence":{"multiplicands":["4129182851565","4283772524299","15267543341311"]}}
+{"id":"128-factor-0127","label":"RSA","target":{"a":"16569549056265630107","b":"16680367910993297677","c":"276386174377762495459258859050224361439"},"negative_reason":null,"negative_evidence":null}
+{"id":"128-factor-0128","label":"RSA","target":{"a":"14511970743025448951","b":"16864609318743523213","c":"244738717026160357003984204562814999563"},"negative_reason":null,"negative_evidence":null}

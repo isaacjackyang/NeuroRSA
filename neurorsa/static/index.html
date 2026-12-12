@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroRSA Studio</title>
+  <link rel="stylesheet" href="/studio/assets/studio.css?v=studio-20261212b">
+  <script defer src="/studio/assets/studio.js?v=studio-20261212b"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="mark" aria-hidden="true">N</span><div><strong>NeuroRSA</strong><span>STUDIO</span></div></div>
+    <nav class="navigation" aria-label="工作區">
+      <button type="button" data-view="training" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span>訓練工作台</button>
+      <button type="button" data-view="adaptive"><span class="nav-icon" aria-hidden="true">↗</span>自適應學習</button>
+      <button type="button" data-view="testing"><span class="nav-icon" aria-hidden="true">▷</span>模型測試</button>
+      <button type="button" data-view="maintenance"><span class="nav-icon" aria-hidden="true">⚙</span>維護</button>
+    </nav>
+    <section class="history" aria-labelledby="history-title">
+      <div class="history-heading">
+        <h2 id="history-title">實驗紀錄</h2>
+        <div class="history-actions">
+          <button id="archive-toggle" class="panel-toggle" type="button" hidden aria-pressed="false">已封存</button>
+          <button class="panel-toggle" type="button" data-panel-toggle="history-title" aria-expanded="true" aria-controls="history-body">收合</button>
+        </div>
+      </div>
+      <p id="run-list-status" class="run-list-status" role="status" hidden></p>
+      <div id="history-body">
+        <div class="run-filter">
+          <input id="run-search" type="search" aria-label="搜尋實驗名稱、編號或狀態" placeholder="搜尋名稱、編號或狀態" autocomplete="off" aria-controls="run-list">
+          <span id="run-count" role="status"></span>
+        </div>
+        <div id="run-list" class="run-list"></div>
+      </div>
+    </section>
+    <div class="sidebar-footer"><span class="signal" aria-hidden="true"></span><span id="connection">連線中</span></div>
+  </aside>
+  <main class="workspace">
+    <div class="topbar"><span id="breadcrumb">工作區 / 訓練</span><span class="system-tag" id="system-tag">本機</span></div>
+    <div id="session-error" class="notice error" hidden role="alert"><span id="session-error-text"></span><button type="button" class="subtle" id="retry">重試</button></div>
+
+    <section id="training-view" class="view" aria-labelledby="training-title">
+      <header class="page-heading training-heading">
+        <div><h1 id="training-title">訓練工作台</h1><p id="training-overview">正在讀取實驗紀錄…</p></div>
+        <div class="training-actions">
+          <label id="training-workflow-option" hidden>訓練流程<select id="training-workflow">
+            <option value="standard">一般訓練</option><option value="adaptive">自適應研究</option>
+          </select></label>
+          <button class="panel-toggle" id="training-settings-toggle" type="button" aria-expanded="true" aria-controls="training-settings" hidden>展開訓練設定</button>
+          <button class="primary" id="train-button" type="submit" form="training-form" disabled><span aria-hidden="true">▶</span> 開始訓練</button>
+        </div>
+      </header>
+      <div id="training-plan" class="training-plan" hidden>
+        <div><span>下次訓練</span><strong id="plan-model"></strong></div>
+        <div><span>裝置與精度</span><strong id="plan-device"></strong></div>
+        <div><span>步數上限</span><strong id="plan-steps"></strong></div>
+        <button type="button" class="panel-toggle" id="plan-edit" aria-controls="training-settings">調整參數</button>
+      </div>
+      <div class="studio-grid" id="training-grid">
+        <div class="main-stack">
+          <div id="training-jobs" class="main-stack"></div>
+          <div id="training-detail-home">
+          <div id="training-detail" class="main-stack">
+          <section class="panel monitor" aria-labelledby="monitor-title">
+            <header class="panel-heading">
+              <div><h2 id="monitor-title">訓練監控</h2><p id="run-label">尚未選擇實驗</p><p id="run-spec" hidden></p></div>
+              <div class="panel-actions">
+                <button type="button" class="subtle" id="follow-toggle" title="自動切換到正在訓練的實驗">自動追蹤：開</button>
+                <span class="status" id="run-status" role="status">待命</span>
+                <button class="panel-toggle" type="button" data-panel-toggle="monitor-title" aria-expanded="true" aria-controls="monitor-body">收合</button>
+              </div>
+            </header>
+            <div id="monitor-body">
+              <p id="training-failure" class="notice error run-failure" role="alert" hidden></p>
+              <details id="training-log" class="run-log" hidden><summary>最近訓練日誌</summary><pre tabindex="0"></pre></details>
+              <div class="metrics">
+                <div><span>訓練步數</span><strong id="step-value">—</strong><progress id="step-progress" value="0" max="1" aria-label="訓練進度"></progress></div>
+                <div><span><i class="series classification"></i>分類 Loss</span><strong id="classification-loss">—</strong></div>
+                <div><span><i class="series numeric"></i>數值 Loss</span><strong id="numeric-loss">—</strong></div>
+              </div>
+              <div class="chart-range" id="chart-range" role="group" aria-label="圖表橫軸範圍">
+                <button type="button" class="subtle" data-window="history">全部步數</button>
+                <button type="button" class="subtle" data-window="recent">最近 2,000 步</button>
+                <button type="button" class="subtle" data-window="custom">最近 N 步</button>
+                <button type="button" class="subtle" data-window="range">指定區間</button>
+              </div>
+              <form id="chart-window-form" class="chart-window-form" hidden>
+                <fieldset id="chart-custom-fields" disabled hidden>
+                  <label>最近步數<input name="recent_steps" type="number" min="1" max="9007199254740991" value="2000" step="1" required></label>
+                </fieldset>
+                <fieldset id="chart-range-fields" disabled hidden>
+                  <label>起始步數<input name="start_step" type="number" min="0" max="9007199254740991" value="1" step="1" required></label>
+                  <label>結束步數<input name="end_step" type="number" min="0" max="9007199254740991" step="1" required></label>
+                </fieldset>
+                <button type="submit" class="subtle">套用</button>
+                <p id="chart-window-error" class="field-note field-error" role="alert" hidden></p>
+              </form>
+              <div class="chart-wrap" id="chart-wrap">
+                <canvas id="loss-chart" role="img" aria-label="各訓練步數的分類與數值 Loss 曲線"></canvas>
+                <div class="chart-empty" id="chart-empty">訓練開始後會顯示 Loss 曲線。</div>
+                <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+              </div>
+              <p id="chart-note" class="monitor-message" role="status" hidden></p>
+              <p id="training-message" class="monitor-message" hidden></p>
+              <details id="model-save-progress" class="save-progress" open hidden>
+                <summary><strong id="save-title">模型保存進度</strong><b id="save-percent" hidden></b></summary>
+                <progress id="save-bar" max="100" aria-labelledby="save-title" aria-describedby="save-stage"></progress>
+                <p id="save-stage" role="status"></p>
+              </details>
+              <p id="saved-progress" class="monitor-message" role="status" hidden></p>
+              <div class="run-controls" id="run-controls" hidden>
+                <button type="button" class="subtle" data-action="save">保存 Checkpoint 與模型</button>
+                <button type="button" class="subtle" data-action="halt">停止（不保存）</button>
+                <button type="button" class="subtle" data-action="save_stop">停止並保存 Checkpoint</button>
+                <button type="button" class="subtle" data-action="stop">停止＋跑測驗集＋保存</button>
+                <button type="button" class="subtle" data-action="pause">暫停</button>
+                <button type="button" class="subtle" data-action="continue" hidden>繼續本輪</button>
+                <button type="button" class="subtle" data-action="resume">從 Checkpoint 續訓</button>
+                <button type="button" class="subtle" data-action="cancel">取消</button>
+                <button type="button" class="subtle danger" data-action="loop" hidden>停止研究迴路</button>
+                <button type="button" class="subtle" data-action="test">測試此實驗的最新模型</button>
+              </div>
+              <p id="run-controls-note" class="monitor-message" role="status" hidden></p>
+              <details class="panel-details final-evaluation" id="final-evaluation" open hidden>
+                <summary>最終評測作答</summary>
+                <p id="final-evaluation-status" class="final-evaluation-status" role="status"></p>
+                <div class="final-evaluation-question" id="final-evaluation-question" hidden>
+                  <strong id="final-question-task"></strong>
+                  <code id="final-question-input"></code>
+                </div>
+                <div class="table-scroll">
+                  <table aria-label="各資料集的累計評測分數">
+                    <thead><tr><th scope="col">資料集</th><th scope="col">已作答</th><th scope="col">分類準確率</th><th scope="col">數值完全正確率</th></tr></thead>
+                    <tbody id="final-evaluation-scores"></tbody>
+                  </table>
+                </div>
+                <div class="table-scroll final-answers" id="final-answers" role="region" aria-label="最近作答" tabindex="0" hidden>
+                  <table aria-label="最近作答明細">
+                    <thead><tr><th scope="col">題目</th><th scope="col">模型作答</th><th scope="col">標準答案</th><th scope="col">判定</th></tr></thead>
+                    <tbody id="final-answer-rows"></tbody>
+                  </table>
+                </div>
+              </details>
+              <details class="panel-details" id="task-loss" open hidden>
+                <summary>各任務 Loss</summary>
+                <div class="table-scroll"><table><thead><tr><th>任務</th><th>分類 Loss</th><th>數值 Loss</th></tr></thead><tbody id="task-loss-rows"></tbody></table></div>
+              </details>
+              <details class="panel-details" id="gpu-panel" open hidden>
+                <summary>GPU 遙測</summary>
+                <div class="table-scroll"><table aria-label="GPU 遙測"><thead><tr><th scope="col">GPU</th><th scope="col">VRAM 已用／總量</th><th scope="col">溫度</th><th scope="col">使用率</th></tr></thead><tbody id="gpu-rows"></tbody></table></div>
+              </details>
+              <details class="panel-details" id="worker-panel" open hidden>
+                <summary>Worker 狀態</summary>
+                <div class="table-scroll"><table aria-label="Worker 狀態"><thead><tr><th>Worker</th><th>節點</th><th>狀態</th><th>步數</th><th>樣本／秒</th></tr></thead><tbody id="worker-rows"></tbody></table></div>
+              </details>
+              <p class="benchmark-note" id="cluster-status" hidden></p>
+            </div>
+          </section>
+          <section class="panel shape" id="shape-panel" aria-labelledby="shape-title" hidden>
+            <header class="panel-heading"><div><h2 id="shape-title">模型形狀</h2><p id="shape-tag">—</p></div>
+              <div class="panel-actions">
+                <span class="status" id="shape-params"></span>
+                <button class="panel-toggle" type="button" data-panel-toggle="shape-title" aria-expanded="true" aria-controls="shape-body">收合</button>
+              </div>
+            </header>
+            <div id="shape-body">
+              <div class="shape-grid">
+                <div class="table-scroll"><table aria-label="模型參數表"><thead><tr><th>架構參數</th><th>數值／說明</th></tr></thead><tbody id="shape-rows"></tbody></table></div>
+                <div class="shape-diagram" id="shape-diagram" aria-label="模型結構圖解"></div>
+              </div>
+              <p class="benchmark-note">參數量由實建模型逐模組計數；游標移過參數列或圖解區塊會互相標示對應的形狀參數。</p>
+            </div>
+          </section>
+          <section class="panel evaluation" aria-labelledby="evaluation-title">
+            <header class="panel-heading"><div><h2 id="evaluation-title">評測結果</h2><p>依任務顯示準確率</p></div>
+              <div class="panel-actions">
+                <select id="benchmark-split" aria-label="評測資料集" disabled><option value="test">測試集</option><option value="validation">驗證集</option><option value="train">訓練集</option></select>
+                <button class="panel-toggle" type="button" data-panel-toggle="evaluation-title" aria-expanded="true" aria-controls="evaluation-body">收合</button>
+              </div>
+            </header>
+            <div id="evaluation-body">
+              <p class="empty-state" id="benchmark-empty">訓練完成後會顯示評測結果。</p>
+              <div class="table-scroll" id="benchmark-table" hidden>
+                <table><thead><tr><th>任務</th><th>分類準確率</th><th>位元準確率</th><th>完全正確率</th></tr></thead><tbody id="benchmark-rows"></tbody></table>
+                <p id="benchmark-note" class="benchmark-note"></p>
+              </div>
+              <p id="dataset-manifest" class="benchmark-note" hidden></p>
+              <p id="adaptive-sampling-status" class="benchmark-note" hidden></p>
+            </div>
+          </section>
+          </div>
+          </div>
+          <section class="panel evaluation" aria-labelledby="compare-title" id="compare-panel" hidden>
+            <header class="panel-heading"><div><h2 id="compare-title">對照實驗</h2><p id="compare-baseline"></p></div>
+              <div class="panel-actions">
+                <select id="compare-run" aria-label="選擇對照實驗"></select>
+                <button class="panel-toggle" type="button" data-panel-toggle="compare-title" aria-expanded="true" aria-controls="compare-body">收合</button>
+              </div>
+            </header>
+            <div id="compare-body">
+              <p id="compare-note" class="benchmark-note" role="status" hidden></p>
+              <div id="compare-table" class="table-scroll" hidden>
+                <table><thead><tr><th>任務</th><th>目前分類</th><th>對照分類</th><th>目前完全正確</th><th>對照完全正確</th></tr></thead><tbody id="compare-rows"></tbody></table>
+              </div>
+            </div>
+          </section>
+        </div>
+        <aside class="panel settings" id="training-settings" aria-labelledby="settings-title">
+          <div class="panel-heading">
+            <div><h2 id="settings-title">訓練設定</h2><p>套用於下一次實驗</p></div>
+            <button class="panel-toggle" id="training-settings-collapse" type="button" aria-expanded="true" aria-controls="training-settings" aria-label="收合訓練設定">收合</button>
+          </div>
+          <form id="training-form">
+            <fieldset id="settings-fields" disabled>
+              <div class="setting-group">
+                <label>訓練來源<select id="training-source-group" data-new-choice><option value="">建立新模型</option></select></label>
+                <label hidden>Checkpoint 或匯出版本<select id="training-source" required disabled aria-describedby="training-source-note"></select></label>
+                <label hidden>Checkpoint 用途<select id="training-checkpoint-action" disabled>
+                  <option value="run">續訓原實驗</option><option value="transfer">調整設定建立新實驗</option>
+                </select></label>
+                <p id="training-source-note" class="field-note" hidden></p>
+                <label id="training-manual-shape-option" hidden><input name="manual_training_shape" type="checkbox" aria-describedby="training-manual-shape-help" disabled> 手動修改模型形狀</label>
+                <p class="field-note" id="training-manual-shape-help" hidden></p>
+              </div>
+              <div class="setting-group">
+                <label>實驗名稱<input name="name" maxlength="48" placeholder="例如 基準實驗" autocomplete="off"><span class="field-sub">顯示在執行清單的識別名；留空使用預設名稱。</span></label>
+                <label>單一運算裝置<select name="device"></select></label>
+                <div id="training-multi-gpu" class="gpu-picker" hidden>
+                  <p id="training-gpu-label" class="gpu-label">多卡裝置</p>
+                  <div id="training-gpu-options" class="gpu-options" role="group" aria-labelledby="training-gpu-label"></div>
+                  <p id="training-gpu-order" class="field-note" aria-live="polite"></p>
+                  <label hidden>各裝置區塊數<input name="blocks_per_device" placeholder="例如 48,40,40" autocomplete="off" disabled aria-describedby="training-gpu-order training-gpu-error"><span class="field-sub">依上方順序輸入，總和須等於獨立區塊數。</span></label>
+                  <p id="training-gpu-error" class="field-note field-error" aria-live="polite" hidden></p>
+                </div>
+                <label id="training-offload-option" class="checkbox" hidden><input name="offload_activations" type="checkbox" disabled aria-describedby="training-memory-help"> 將反向傳播暫存移至 RAM</label>
+                <p id="training-memory-help" class="field-note" hidden>CUDA 記憶體不足時，會自動改用 RAM 並接續訓練。</p>
+              </div>
+              <div class="setting-group">
+                <h3>模型規格</h3>
+                <label>模數容量<select name="modulus_bits" aria-describedby="training-source-note">
+                  <option value="16">16 位元（合成資料）</option>
+                  <option value="512">RSA-512</option><option value="1024">RSA-1024</option>
+                  <option value="2048">RSA-2048</option><option value="3072">RSA-3072</option>
+                  <option value="4096">RSA-4096</option>
+                </select><span class="field-sub">C（模數）的位元數，A、B 各佔一半；決定序列長度與可用資料集。</span></label>
+                <label>架構<select name="kind">
+                  <option value="looped">Looped Transformer</option><option value="standard">Standard Transformer</option><option value="mlp">MLP Mixer</option>
+                </select></label>
+                <p class="field-note" id="architecture-note"></p>
+                <p class="field-note"><span id="param-preview">參數量預覽：—</span> <span id="weight-size">｜FP32 權重容量：—</span> <span id="train-size">｜含梯度與優化器：—</span></p>
+                <div class="field-grid">
+                  <label>模型寬度（隱藏維度）<input type="number" name="hidden" required min="1" max="8192"><span class="field-sub">每個 token 向量的維度（1–8192）；參數量約與寬度平方成正比。</span></label>
+                  <label>注意力頭數<input type="number" name="heads" required min="1" max="128"><span class="field-sub">注意力寬度必須能被頭數整除。</span></label>
+                  <label hidden>注意力寬度<input type="number" name="attention_hidden" min="1" max="8192" placeholder="預設等於模型寬度" disabled></label>
+                  <label hidden>FFN 通道<input type="number" name="ffn_hidden" min="1" max="32768" placeholder="預設為模型寬度的 4 倍" disabled></label>
+                  <label hidden>每區塊 FFN 專家數<input type="number" name="experts" min="1" max="16" value="1" required disabled></label>
+                  <label>獨立區塊數（深度）<input type="number" name="blocks" required min="1" max="8192"><span class="field-sub">權重獨有的 Transformer 區塊數（1–8192）；參數量與此數成正比。</span></label>
+                  <label>循環輪數<input type="number" name="loops" required min="1" max="16"><span class="field-sub">Looped 架構重複執行區塊的輪數；前向執行＝區塊數×輪數，輪間共享權重。</span></label>
+                </div>
+                <label>H0 注入係數<input type="number" name="h0_alpha" step="any" placeholder="留空使用可學習投影" aria-describedby="h0-help"></label>
+                <p id="h0-help" class="field-note">H0 是初始輸入表示。留空使用可學習投影，每輪都加入。填 0 關閉額外注入。填固定值會從第 2 輪起加入該倍數的 H0。</p>
+                <label>循環狀態槽<input type="number" name="state_slots" step="1" min="0" max="64" value="0" aria-describedby="state-slots-help"></label>
+                <p id="state-slots-help" class="field-note">附加到循環序列的明確工作記憶槽數量（0＝關閉，需 Looped）。state_head 每輪讀槽預測、經殘差增量回寫（共用可學習純量 gate）；Transformer 區塊本身不變。</p>
+                <p id="model-error" class="field-note field-error" hidden></p>
+                <div class="form-summary"><span>參數量 <strong id="parameter-count">—</strong></span><span>頭維度 <strong id="head-dimension">—</strong></span><span>FFN 尺寸 <strong id="ffn-size">—</strong></span><span>序列長度 <strong id="context-length">—</strong></span><span>每次前向的區塊執行數 <strong id="layer-count">—</strong></span></div>
+              </div>
+              <div class="setting-group">
+                <h3>訓練參數</h3>
+                <div class="field-grid">
+                  <label>步數上限（選填）<input type="number" name="steps" min="1" max="1000000" step="1" placeholder="不限步數"><span class="field-sub">目標總步數；留空為不限步數，直到手動停止。上限 1,000,000 步。</span></label>
+                  <label>批次大小<input type="number" name="batch_size" required min="1" max="256"><span class="field-sub">每次更新取樣的關係數；越大越吃記憶體，高位元建議 1–8。</span></label>
+                  <label>學習率<input type="number" name="learning_rate" required min="0.000000001" step="any"><span class="field-sub">AdamW 更新步長；預設 0.0003。</span></label>
+                  <label>權重種子<input type="number" name="seed" required min="0" max="4294967295"><span class="field-sub">權重初始化與隨機程序的種子；同種子可重現同一初始化。</span></label>
+                  <label>驗證間隔<input type="number" name="validation_every" required min="1" max="50000" value="250"><span class="field-sub">每多少步跑一次驗證與完全正確率統計。</span></label>
+                  <label>梯度累積步數<input type="number" name="accumulation_steps" required min="1" max="32" value="1"><span class="field-sub">累積 N 個小批次才更新一次；等效放大批次、節省記憶體。</span></label>
+                  <label>訓練精度<select name="precision" aria-describedby="precision-note"></select></label>
+                </div>
+                <p id="precision-note" class="field-note"></p>
+                <label>任務抽樣<select name="sampling"><option value="uniform">均勻抽樣</option><option value="adaptive">自適應學習</option></select><span class="field-sub">自適應學習依例行驗證結果，提高較弱任務在訓練中的抽樣比例。</span></label>
+              </div>
+              <div class="setting-group">
+                <h3>資料集與測試集</h3>
+                <label>資料集<select name="dataset" aria-describedby="dataset-capacity-note"><option value="">內建合成資料</option></select><span class="field-sub">可選內建合成資料或本地 ABC 資料集（JSONL／CSV／CRoCS ZIP）。</span></label>
+                <p class="field-note" id="dataset-capacity-note" role="status" hidden></p>
+                <p class="field-note" id="dataset-widths">A、B 為 8 位元，C 為 16 位元。</p>
+                <label>資料種子<input type="number" name="data_seed" required min="0" max="4294967295"><span class="field-sub">固定資料生成、切分與外部資料評測抽樣。</span></label>
+                <div id="synthetic-split" class="setting-stack">
+                  <div class="field-grid">
+                    <label>訓練集質數數量<input type="number" name="train_primes" required min="2" max="50"><span class="field-sub">兩兩相乘，生成訓練題目。</span></label>
+                    <label>驗證集質數數量<input type="number" name="validation_primes" required min="2" max="50"><span class="field-sub">保留給例行驗證。</span></label>
+                  </div>
+                  <div class="split-bar" aria-hidden="true"><i id="train-share"></i><i id="validation-share"></i><i id="test-share"></i></div>
+                </div>
+                <div class="setting-stack" id="external-split" hidden>
+                  <p class="field-sub">匯入時按共享因數分組，從同一來源切出訓練集、驗證集與測試集。</p>
+                  <label>每個資料集最多評測關係數<input type="number" name="eval_relations" required min="1" value="16"><span class="field-sub">評測時，以固定種子從各資料集抽取最多這麼多組 ABC 關係。</span></label>
+                </div>
+                <div class="dataset-test-info">
+                  <div class="form-summary"><b>測試集</b><strong id="test-primes">—</strong></div>
+                  <p class="field-sub" id="test-dataset-note">由剩餘質數生成，供最終評測。</p>
+                </div>
+              </div>
+            </fieldset>
+            <p id="form-error" class="notice error" role="alert" tabindex="-1" hidden></p>
+            <div class="form-submit"><button id="train-submit" class="primary" type="submit" disabled>開始訓練</button></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="adaptive-view" class="view" aria-labelledby="adaptive-title" hidden>
+      <header class="page-heading"><div><h1 id="adaptive-title">自適應學習 V1.0</h1><p>乘法與分解研究</p></div></header>
+      <div class="studio-grid adaptive-grid" id="adaptive-grid">
+        <div class="main-stack">
+          <div class="panel adaptive-toolbar adaptive-history">
+            <label for="adaptive-study">研究紀錄</label>
+            <select id="adaptive-study" disabled><option value="">尚無研究紀錄</option></select>
+          </div>
+          <div id="adaptive-jobs" class="main-stack"></div>
+          <div id="adaptive-detail-home">
+          <div id="adaptive-detail" class="main-stack">
+          <section class="panel" aria-labelledby="adaptive-monitor-title">
+            <header class="panel-heading">
+              <div><h2 id="adaptive-monitor-title">研究監控</h2><p id="adaptive-checkpoint" class="adaptive-checkpoint"></p></div>
+              <div class="panel-actions">
+                <span class="status" id="adaptive-status" role="status">待命</span>
+                <button class="panel-toggle" type="button" data-panel-toggle="adaptive-monitor-title" aria-expanded="true" aria-controls="adaptive-monitor-body">收合</button>
+              </div>
+            </header>
+            <div id="adaptive-monitor-body">
+              <div class="adaptive-toolbar">
+                <button type="button" id="adaptive-pause" class="subtle" hidden>本輪後暫停</button>
+                <button type="button" id="adaptive-finish" class="subtle" hidden>本輪後停止並匯出</button>
+                <button type="button" id="adaptive-resume" class="primary" hidden>續跑</button>
+              </div>
+              <p id="adaptive-error" class="notice error adaptive-notice" role="alert" hidden></p>
+              <p id="adaptive-failure" class="notice error run-failure" role="alert" hidden></p>
+              <details id="adaptive-stop-progress" class="save-progress" open hidden>
+                <summary><strong id="adaptive-stop-title">停止進度</strong><b id="adaptive-stop-percent" hidden></b></summary>
+                <progress id="adaptive-stop-bar" max="100" aria-labelledby="adaptive-stop-title" aria-describedby="adaptive-stop-stage"></progress>
+                <p id="adaptive-stop-stage" role="status"></p>
+              </details>
+              <p id="adaptive-resume-point" class="checkpoint-summary adaptive-notice" hidden></p>
+              <p id="adaptive-throughput-summary" class="field-note adaptive-notice" aria-live="polite" hidden></p>
+              <div class="adaptive-toolbar" id="adaptive-export-controls" hidden>
+                <button type="button" class="primary" id="adaptive-export" disabled>匯出模型</button>
+                <p class="field-note" id="adaptive-export-status" role="status"></p>
+              </div>
+              <details id="adaptive-log" class="run-log" hidden><summary>最近研究日誌</summary><pre tabindex="0"></pre></details>
+              <dl class="adaptive-clock">
+                <div><dt>目前時間（台北）</dt><dd><time id="adaptive-now">—</time></dd></div>
+                <div><dt>開始時間</dt><dd><time id="adaptive-start-time">—</time></dd></div>
+                <div><dt>經過時間</dt><dd><time id="adaptive-elapsed" title="從首次啟動算起，包含先前的暫停時間">—</time></dd></div>
+              </dl>
+              <p class="empty-state" id="adaptive-empty">啟動研究後，這裡會顯示各輪分支的結果。</p>
+              <div id="adaptive-progress" class="adaptive-progress" hidden>
+                <div>
+                  <span id="adaptive-round-progress-label">已完成輪數</span><strong id="adaptive-round-count">—</strong>
+                  <progress id="adaptive-round-progress-bar" value="0" max="1" aria-labelledby="adaptive-round-progress-label"></progress>
+                </div>
+                <div><span id="adaptive-decision-label">最近一輪決策</span><strong id="adaptive-decision">—</strong></div>
+                <div><span>最終測試完全正確</span><strong id="adaptive-held-out">—</strong></div>
+              </div>
+              <p id="adaptive-optimizer-progress" class="field-note adaptive-notice" hidden></p>
+              <p id="adaptive-evaluation-sources" class="field-note adaptive-notice" hidden></p>
+              <dl id="adaptive-evaluation-notes" class="adaptive-evaluation-notes adaptive-notice" hidden></dl>
+              <details class="panel-details" id="adaptive-branch-progress" open hidden>
+                <summary>分支與步數進度</summary>
+                <div class="adaptive-branch-progress-body">
+                  <p id="adaptive-branch-progress-note" class="field-note"></p>
+                  <div id="adaptive-branch-totals" class="adaptive-branch-totals" hidden>
+                    <div>
+                      <span id="adaptive-branches-done-label">已結束分支</span><strong id="adaptive-branches-done"></strong>
+                      <progress id="adaptive-branches-bar" aria-labelledby="adaptive-branches-done-label"></progress>
+                    </div>
+                    <div>
+                      <span id="adaptive-branch-steps-label">本輪累計更新步數</span><strong id="adaptive-branch-steps"></strong>
+                      <progress id="adaptive-branch-steps-bar" aria-labelledby="adaptive-branch-steps-label"></progress>
+                    </div>
+                  </div>
+                  <ul id="adaptive-live-branches" class="adaptive-live-branches" role="list" hidden></ul>
+                </div>
+              </details>
+              <details class="panel-details" id="adaptive-model-shape" open hidden>
+                <summary>目前採用模型的形狀</summary>
+                <div class="adaptive-shape-body">
+                  <p id="adaptive-shape-note" class="field-note" hidden></p>
+                  <div id="adaptive-shape-summary" class="adaptive-shape-summary">
+                    <strong id="adaptive-shape-kind"></strong>
+                    <span id="adaptive-shape-parameters" class="adaptive-shape-parameters"></span>
+                  </div>
+                  <dl id="adaptive-shape-fields" class="adaptive-shape-fields"></dl>
+                </div>
+              </details>
+              <details class="panel-details" id="adaptive-gpu-panel" open hidden>
+                <summary>顯卡狀態</summary>
+                <div class="table-scroll adaptive-table" tabindex="0" role="region" aria-label="研究 GPU 遙測">
+                  <table><thead><tr><th scope="col">GPU</th><th scope="col">VRAM 已用／總量</th><th scope="col">溫度</th>
+                    <th scope="col">使用率</th><th scope="col">研究分工</th></tr></thead><tbody id="adaptive-gpu-rows"></tbody></table>
+                </div>
+              </details>
+              <details class="panel-details" id="adaptive-validation-chart" open hidden>
+                <summary>各難度目標驗證最佳正確率</summary>
+                <div class="adaptive-bucket-chart">
+                  <div class="adaptive-bucket-axis" aria-hidden="true"><div><span>0%</span><span>50%</span><span>100%</span></div></div>
+                  <ul id="adaptive-validation-bars" class="adaptive-bucket-bars" role="list"></ul>
+                </div>
+              </details>
+              <details class="panel-details" id="adaptive-round-panel" open hidden>
+                <summary>各輪分支結果</summary>
+                <div class="adaptive-toolbar">
+                  <label for="adaptive-round">查看輪次</label><select id="adaptive-round"></select>
+                  <span id="adaptive-parent" class="adaptive-checkpoint"></span>
+                </div>
+                <div class="table-scroll adaptive-table" tabindex="0" role="region" aria-label="分支結果">
+                  <table><thead><tr><th scope="col">分支</th><th scope="col">裝置</th><th scope="col">步數</th>
+                    <th scope="col">各難度平均完全正確率</th><th scope="col">判定與依據</th></tr></thead><tbody id="adaptive-branches"></tbody></table>
+                </div>
+                <details id="adaptive-round-shape" class="panel-details" open hidden>
+                  <summary>分支形狀變化</summary>
+                  <div class="adaptive-shape-body">
+                    <label for="adaptive-shape-branch">形狀調整分支</label>
+                    <select id="adaptive-shape-branch"></select>
+                    <div id="adaptive-round-diagram"></div>
+                  </div>
+                </details>
+              </details>
+              <details class="panel-details" id="adaptive-accepted-panel" open hidden>
+                <summary>已採用的決策</summary>
+                <p id="adaptive-accepted-note" class="field-note adaptive-notice"></p>
+                <div id="adaptive-accepted-results" class="table-scroll adaptive-table" tabindex="0" role="region" aria-label="已採用的決策" hidden>
+                  <table><thead><tr><th scope="col">輪次</th><th scope="col">採用的決策</th><th scope="col">採用後的設定</th></tr></thead>
+                    <tbody id="adaptive-accepted-rows"></tbody></table>
+                </div>
+              </details>
+            </div>
+          </section>
+          <section id="adaptive-evaluation" class="panel" aria-labelledby="adaptive-evaluation-title" hidden>
+            <header class="panel-heading">
+              <div><h2 id="adaptive-evaluation-title">選定權重的評測</h2><p id="adaptive-evaluation-note"></p></div>
+              <div class="panel-actions">
+                <a id="adaptive-package-download" download hidden>下載模型（.nrsa）</a>
+                <button class="panel-toggle" type="button" data-panel-toggle="adaptive-evaluation-title" aria-expanded="true" aria-controls="adaptive-evaluation-body">收合</button>
+              </div>
+            </header>
+            <div class="table-scroll adaptive-table" id="adaptive-evaluation-body" tabindex="0" role="region" aria-label="各難度評測">
+              <table><thead><tr><th scope="col">難度</th><th scope="col">目標驗證完全正確</th><th scope="col">最終測試完全正確</th></tr></thead>
+                <tbody id="adaptive-evaluation-rows"></tbody></table>
+            </div>
+          </section>
+          <section id="adaptive-comparison" class="panel" aria-labelledby="adaptive-comparison-title" hidden>
+            <header class="panel-heading">
+              <div><h2 id="adaptive-comparison-title">A／B／C／D 比較</h2><p id="adaptive-comparison-note">每組對齊規劃的更新步數，診斷探測另外計算。</p></div>
+              <button class="panel-toggle" type="button" data-panel-toggle="adaptive-comparison-title" aria-expanded="true" aria-controls="adaptive-comparison-body">收合</button>
+            </header>
+            <div class="table-scroll adaptive-table" id="adaptive-comparison-body" tabindex="0" role="region" aria-label="策略比較結果">
+              <table><thead><tr><th scope="col">策略</th><th scope="col">完成更新</th><th scope="col" id="adaptive-comparison-detail">探測步數</th>
+                <th scope="col">訓練資料曝光</th><th scope="col">GPU 小時</th><th scope="col">推論成本</th>
+                <th scope="col">最終測試完全正確</th></tr></thead><tbody id="adaptive-comparison-rows"></tbody></table>
+            </div>
+          </section>
+          </div>
+          </div>
+          <section class="panel autoloop-panel" id="autoloop-panel" aria-labelledby="autoloop-title">
+            <header class="panel-heading">
+              <div><h2 id="autoloop-title">自迴路 Autoloop</h2>
+                <p class="field-note">Hermes 定期執行調參與模型進化。可在這裡查看進度、控制執行或調整下一輪參數。</p></div>
+              <div class="panel-actions">
+                <span class="status" id="autoloop-status" role="status">待命</span>
+                <button class="panel-toggle" type="button" data-panel-toggle="autoloop-title" aria-expanded="true" aria-controls="autoloop-body">收合</button>
+              </div>
+            </header>
+            <div id="autoloop-body">
+              <p id="autoloop-error" class="notice error" role="alert" hidden></p>
+              <p id="autoloop-lease" class="checkpoint-summary">GPU 租約 Lease：—</p>
+              <div class="autoloop-loops">
+                <article class="autoloop-loop" id="autoloop-tuning" aria-labelledby="autoloop-tuning-title">
+                  <header class="autoloop-loop-head"><h3 id="autoloop-tuning-title">調參演化 · Autoresearch Tuning</h3><span class="status" id="autoloop-tuning-state" role="status">—</span></header>
+                  <dl class="autoloop-facts">
+                    <div><dt>控制旗標 Control</dt><dd id="autoloop-tuning-control">—</dd></div>
+                    <div><dt>Runner 程序</dt><dd id="autoloop-tuning-runner">—</dd></div>
+                    <div><dt>裝置 Device</dt><dd id="autoloop-tuning-device">—</dd></div>
+                    <div><dt>帳本 Trial 數</dt><dd id="autoloop-tuning-trials">—</dd></div>
+                    <div><dt>目前基線 Best</dt><dd id="autoloop-tuning-best">—</dd></div>
+                    <div><dt>每輪預算 Contract</dt><dd id="autoloop-tuning-contract">—</dd></div>
+                  </dl>
+                  <div class="autoloop-actions">
+                    <button type="button" class="subtle" data-loop="tuning" data-loop-action="pause">暫停 Pause</button>
+                    <button type="button" class="subtle danger" data-loop="tuning" data-loop-action="stop">停止 Stop</button>
+                    <button type="button" class="subtle" data-loop="tuning" data-loop-action="clear">解除旗標 Clear</button>
+                    <button type="button" class="primary" data-loop="tuning" data-loop-action="launch">立即啟動</button>
+                  </div>
+                  <p class="field-note" id="autoloop-tuning-hint"></p>
+                </article>
+                <article class="autoloop-loop" id="autoloop-evolve" aria-labelledby="autoloop-evolve-title">
+                  <header class="autoloop-loop-head"><h3 id="autoloop-evolve-title">模型進化 · Adaptive-v1 Evolve</h3><span class="status" id="autoloop-evolve-state" role="status">—</span></header>
+                  <dl class="autoloop-facts">
+                    <div><dt>控制旗標 Control</dt><dd id="autoloop-evolve-control">—</dd></div>
+                    <div><dt>已完成輪數 Rounds</dt><dd id="autoloop-evolve-rounds">—</dd></div>
+                    <div><dt>在位權重 Incumbent</dt><dd id="autoloop-evolve-incumbent">—</dd></div>
+                    <div><dt>最佳分數 Peak／dev</dt><dd id="autoloop-evolve-score">—</dd></div>
+                    <div><dt>參數量 Parameters</dt><dd id="autoloop-evolve-parameters">—</dd></div>
+                    <div><dt>即時輪 Live round</dt><dd id="autoloop-evolve-live">—</dd></div>
+                  </dl>
+                  <div class="autoloop-actions">
+                    <button type="button" class="subtle" data-loop="evolve" data-loop-action="pause">暫停 Pause</button>
+                    <button type="button" class="subtle danger" data-loop="evolve" data-loop-action="stop">停止 Stop</button>
+                    <button type="button" class="subtle" data-loop="evolve" data-loop-action="clear">解除旗標 Clear</button>
+                    <button type="button" class="primary" data-loop="evolve" data-loop-action="launch">立即啟動</button>
+                  </div>
+                  <p class="field-note" id="autoloop-evolve-hint"></p>
+                </article>
+              </div>
+              <details class="panel-details" id="autoloop-trials" open>
+                <summary>最近調參 trial · Recent trials</summary>
+                <p class="field-note" id="autoloop-trials-note"></p>
+                <div class="autoloop-table">
+                  <table><thead><tr><th scope="col">Trial</th><th scope="col">角色 Role</th><th scope="col">調整鍵 Key</th><th scope="col">新值 Value</th><th scope="col">種子 Seed</th><th scope="col">主指標 Primary</th><th scope="col">_delta_</th><th scope="col">決策 Decision</th></tr></thead>
+                    <tbody id="autoloop-trials-rows"></tbody></table>
+                </div>
+              </details>
+              <details class="panel-details" id="autoloop-rounds" open>
+                <summary>最近進化輪的分支 · Last evolve round</summary>
+                <p class="field-note" id="autoloop-rounds-note"></p>
+                <div class="autoloop-table">
+                  <table><thead><tr><th scope="col">分支 Branch</th><th scope="col">結果 Status</th><th scope="col">dev 完全正確</th><th scope="col">參數量</th><th scope="col">學習率</th><th scope="col">數值權重</th><th scope="col">回放比例</th><th scope="col">步數</th><th scope="col">秒數</th></tr></thead>
+                    <tbody id="autoloop-rounds-rows"></tbody></table>
+                </div>
+              </details>
+              <details class="panel-details" id="autoloop-settings">
+                <summary>調整參數 · Knobs</summary>
+                <p class="field-note">調參設定儲存在 <code>configs/autoloop-v1.json</code>，模型進化參數儲存在研究設定檔。變更將於下次啟動時生效。</p>
+                <div class="setting-group">
+                  <h3>調參演化 · Tuning</h3>
+                  <label class="checkbox"><input id="autoloop-tuning-enabled" type="checkbox"> 啟用此迴路</label>
+                  <div class="field-grid">
+                    <label>每次執行輪數<input id="autoloop-cycles" type="number" min="1" max="8" step="1"></label>
+                    <label>每 trial 預算秒數 Budget<input id="autoloop-budget" type="number" min="60" max="7200" step="10"></label>
+                    <label>Runner 上限分鐘 Max minutes<input id="autoloop-max-minutes" type="number" min="1" max="1440" step="1"></label>
+                    <label>提案器 Proposer<select id="autoloop-proposer"><option value="grid">grid（網格）</option><option value="llm">llm（:8081 提案）</option><option value="hybrid">hybrid（混合）</option></select></label>
+                    <label>帳本卡住警戒（分鐘）Stall<input id="autoloop-stall" type="number" min="10" max="1440" step="10"></label>
+                  </div>
+                </div>
+                <div class="setting-group">
+                  <h3>模型進化 · Evolve 訓練值</h3>
+                  <div class="field-grid">
+                    <label>每 chunk 輪數 Rounds<input id="evolve-rounds" type="number" min="1" max="10000" step="1"><span class="field-sub">留空＝無限輪（會餵死調參迴路的卡，通常不要留空）。</span></label>
+                    <label>每分支每輪步數 Steps / round<input id="evolve-steps" type="number" min="1" max="10000000" step="100"></label>
+                    <label>每輪分支數 Population<input id="evolve-population" type="number" min="2" max="7" step="1"></label>
+                    <label>評選容差 Gate tolerance<input id="evolve-gate-tolerance" type="number" min="0" max="0.99" step="0.005"></label>
+                    <label>學習率 Learning rate<input id="evolve-lr" type="number" min="0.000001" max="1" step="0.00005"></label>
+                    <label>批次大小 Batch size<input id="evolve-batch" type="number" min="1" max="4096" step="1"></label>
+                  </div>
+                  <div class="autoloop-actions"><button type="button" class="primary" id="evolve-config-save">儲存進化設定 Save evolve</button></div>
+                </div>
+                <div class="setting-group">
+                  <h3>共用資源 · Resources</h3>
+                  <label class="checkbox"><input id="autoloop-evolve-enabled" type="checkbox"> 啟用此迴路</label>
+                  <div class="field-grid">
+                    <label>挑卡最低可用 VRAM（GB）Min free VRAM<input id="autoloop-min-vram" type="number" min="1" max="80" step="0.5"></label>
+                    <label>磁碟下限（GB）Min disk<input id="autoloop-min-disk" type="number" min="1" max="4000" step="5"></label>
+                    <div id="autoloop-prefer-model" class="setting-stack" role="radiogroup" aria-labelledby="autoloop-prefer-label"></div>
+                    <p class="field-note" id="autoloop-prefer-label">排程與手動啟動都會優先使用偏好顯卡。選擇「不指定」時，系統會挑選可用 VRAM 最多的顯卡。</p>
+                    <label>租約有效期間（分鐘）Lease max age<input id="autoloop-lease-age" type="number" min="30" max="10080" step="10"></label>
+                    <label>進化落盤上限（GB）Max disk<input id="autoloop-evolve-max-disk" type="number" min="1" max="4000" step="5"></label>
+                    <label>進化卡住警戒（分鐘）Stall<input id="autoloop-evolve-stall" type="number" min="10" max="2880" step="10"></label>
+                  </div>
+                  <div class="autoloop-actions"><button type="button" class="primary" id="autoloop-save">儲存迴路設定 Save autoloop</button><span class="status" id="autoloop-save-state" role="status"></span></div>
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
+        <aside class="panel settings" id="adaptive-settings" aria-labelledby="adaptive-settings-title">
+          <div class="panel-heading">
+            <div><h2 id="adaptive-settings-title">研究設定</h2></div>
+            <button class="panel-toggle" type="button" data-panel-toggle="adaptive-settings-title" aria-expanded="true" aria-controls="adaptive-form">收合</button>
+          </div>
+          <form id="adaptive-form">
+            <fieldset id="adaptive-fields" disabled>
+              <div class="setting-group">
+                <label>訓練來源<select id="adaptive-source-group" data-new-choice aria-describedby="adaptive-source-compatibility"><option value="">建立新模型</option></select></label>
+                <label hidden>Checkpoint 或版本<select id="adaptive-source" required disabled aria-describedby="adaptive-source-note"></select></label>
+                <p id="adaptive-source-note" class="field-note" hidden></p>
+                <p id="adaptive-source-compatibility" class="field-note" hidden></p>
+                <label id="adaptive-manual-shape-option" hidden><input name="manual_model_shape" type="checkbox" aria-describedby="adaptive-manual-shape-help" disabled> 手動修改模型形狀</label>
+                <div id="adaptive-source-shape" class="adaptive-shape-body adaptive-source-shape" hidden>
+                  <p id="adaptive-source-shape-note" class="field-note" hidden></p>
+                  <div id="adaptive-source-shape-summary" class="adaptive-shape-summary" hidden>
+                    <strong id="adaptive-source-shape-kind"></strong>
+                    <span id="adaptive-source-shape-parameters" class="adaptive-shape-parameters" aria-live="polite"></span>
+                  </div>
+                  <div id="adaptive-manual-shape-fields" class="field-grid" role="group" aria-label="起始模型形狀" hidden>
+                    <label>模型寬度<input name="shape_hidden" type="number" min="1" max="8192" required disabled></label>
+                    <label>注意力頭數<input name="shape_heads" type="number" min="1" max="128" required disabled></label>
+                    <label>注意力寬度<input name="shape_attention_hidden" type="number" min="1" max="8192" aria-describedby="adaptive-manual-shape-error" required disabled></label>
+                    <label>獨立區塊<input name="shape_blocks" type="number" min="1" max="8192" required disabled></label>
+                    <label>FFN 通道<input name="shape_ffn_hidden" type="number" min="1" max="32768" required disabled></label>
+                    <label>循環次數<input name="shape_loops" type="number" min="1" max="16" required disabled></label>
+                    <label>每區塊 FFN 專家<input name="shape_experts" type="number" min="1" max="16" required disabled></label>
+                  </div>
+                  <p id="adaptive-manual-shape-error" class="notice error" role="status" hidden></p>
+                  <dl id="adaptive-source-shape-fields" class="adaptive-shape-fields" hidden></dl>
+                </div>
+                <p id="adaptive-manual-shape-help" class="field-note" hidden></p>
+                <label id="adaptive-preserve-source-option" hidden><input name="preserve_source_weights" type="checkbox" aria-describedby="adaptive-preserve-source-help" disabled> 保留來源權重</label>
+                <p id="adaptive-preserve-source-help" class="field-note" hidden></p>
+              </div>
+              <div id="adaptive-new-settings">
+              <div class="setting-group">
+                <label>名稱<input name="name" required maxlength="80" value="自適應研究"></label>
+                <label>研究策略<select name="mode">
+                  <option value="evolving">自適應課程與模型調整</option>
+                  <option value="adaptive">自適應課程</option>
+                  <option value="fixed-curriculum">固定課程</option>
+                  <option value="fixed-random">固定隨機</option>
+                  <option value="comparison">A／B／C／D 比較</option>
+                  <option value="shape-comparison" hidden disabled>A／B／C／D FFN 階段比較</option>
+                </select></label>
+                <div id="adaptive-devices" class="setting-stack" role="group" aria-labelledby="adaptive-device-label"></div>
+                <p class="field-note" id="adaptive-device-label">運算裝置 · 可同時選多張 CUDA 卡分跑候選。</p>
+                <p class="field-note" id="adaptive-memory-help" hidden>CUDA 記憶體不足時，候選分支會使用 RAM 重試。</p>
+              </div>
+              <div class="setting-group">
+                <label>目標驗證集<select name="target_validation_dataset" aria-describedby="adaptive-target-help" disabled>
+                  <option value="">內建開發集</option>
+                </select></label>
+                <p id="adaptive-target-help" class="field-note">16 位元正向乘法。給模型 A、B，C 完全正確才算答對。每輪用來比較候選權重，自訂檔案涵蓋的每個難度至少需要 16 題。</p>
+                <label>目標驗證集附註
+                  <textarea name="target_validation_note" rows="2" maxlength="500" aria-describedby="adaptive-note-help" placeholder="例如：中難度乘法，C 為 10 至 12 位元" disabled></textarea>
+                </label>
+                <label>最終測試集<select name="final_test_dataset" aria-describedby="adaptive-test-help" disabled>
+                  <option value="">內建保留集</option>
+                </select></label>
+                <p id="adaptive-test-help" class="field-note">16 位元正向乘法。給模型 A、B，預測乘積 C。選定權重後才評分。自訂檔案從 dataset 目錄選擇，啟動時會保存副本。</p>
+                <label>最終測試集附註
+                  <textarea name="final_test_note" rows="2" maxlength="500" aria-describedby="adaptive-note-help" placeholder="例如：保留高難度乘法題，C 為 13 至 16 位元" disabled></textarea>
+                </label>
+                <p id="adaptive-note-help" class="field-note">附註可記錄題目的資料來源、難度與評分重點。</p>
+                <p id="adaptive-evaluation-compatibility" class="field-note" hidden></p>
+                <p id="adaptive-notes-compatibility" class="field-note" hidden></p>
+              </div>
+              <div class="setting-group">
+                <div class="adaptive-shape-options" role="group" aria-label="模型形狀調整">
+                  <label><input name="allow_growth" type="checkbox" checked disabled> 允許擴大</label>
+                  <label><input name="allow_pruning" type="checkbox" disabled> 允許剪枝</label>
+                  <label id="adaptive-advanced-option" hidden><input name="advanced_shape_search" type="checkbox" disabled> 校準式成長與剪枝</label>
+                </div>
+                <p id="adaptive-shape-search-note" class="field-note" hidden></p>
+                <div id="adaptive-advanced-fields" class="field-grid" hidden>
+                  <label id="adaptive-staged-ffn" hidden>四組最終 FFN 通道<input name="staged_ffn_hidden" type="number" min="4" max="16384" step="4" value="96" disabled required></label>
+                  <label>校準訓練題數<input name="calibration_samples" type="number" min="1" max="256" value="24" disabled required></label>
+                  <label>FFN 通道上限<input name="max_ffn_hidden" type="number" min="1" max="32768" placeholder="依起始模型自動設定" disabled></label>
+                  <label>蒸餾 Loss 權重<input name="distill_weight" type="number" min="0" max="10" step="any" value="0.5" disabled required></label>
+                  <label>蒸餾溫度<input name="distill_temperature" type="number" min="0.25" max="16" step="any" value="2" disabled required></label>
+                  <label id="adaptive-resource-penalty">運算與參數成本權重<input name="resource_penalty" type="number" min="0" max="1" step="any" value="0.01" disabled required></label>
+                  <label id="adaptive-operator-steps">成長算子校準步數<input name="operator_steps" type="number" min="0" max="32" value="0" disabled required></label>
+                  <label id="adaptive-operator-mode" hidden>學習式權重映射<select name="operator_mode" disabled>
+                    <option value="ffn">FFN 通道</option><option value="ligo">深度與寬度（LiGO）</option>
+                  </select></label>
+                  <label id="adaptive-max-experts" hidden>每區塊 FFN 專家上限<input name="max_experts" type="number" min="1" max="16" value="1" disabled required></label>
+                  <label id="adaptive-lossless-expansion" hidden><input name="lossless_expansion" type="checkbox" disabled> 無損非整倍數擴張（LEMON）</label>
+                </div>
+                <details id="adaptive-strategies" class="adaptive-strategies" hidden>
+                  <summary>擴大與剪枝策略</summary>
+                  <div class="setting-stack">
+                    <label>策略圖解<select id="adaptive-strategy-preview"></select></label>
+                    <div id="adaptive-strategy-diagram"></div>
+                    <label id="adaptive-strategy-filter-option"><input name="filter_shape_strategies" type="checkbox" aria-describedby="adaptive-strategy-filter-help" disabled> 指定要試的候選策略</label>
+                    <div id="adaptive-strategy-options" hidden></div>
+                    <p class="field-note" id="adaptive-strategy-filter-help" hidden></p>
+                  </div>
+                </details>
+                <label id="adaptive-throughput-option" hidden><input name="tune_throughput" type="checkbox" disabled aria-describedby="adaptive-throughput-help"> 小模型加速</label>
+                <label id="adaptive-throughput-limit" hidden>小模型參數上限<input name="throughput_parameter_limit" type="number" min="1" max="100000000" value="5000000" required disabled></label>
+                <p id="adaptive-throughput-help" class="field-note" hidden></p>
+                <div class="field-grid">
+                  <label>每輪分支數<input name="population" type="number" min="2" max="7" value="4" required></label>
+                  <label>停滯幾輪後嘗試調整形狀<input name="growth_patience" type="number" min="0" max="10000" value="1" required></label>
+                  <label>權重種子<input name="seed" type="number" min="0" max="4294967295" value="42" required></label>
+                  <label>資料種子<input name="data_seed" type="number" min="0" max="4294967295" value="42" required></label>
+                </div>
+              </div>
+              <div class="setting-group">
+                <h3>訓練參數</h3>
+                <div class="field-grid">
+                  <label>總步數上限<input name="max_steps" type="number" min="1" max="1000000000000" placeholder="不限步數"><span class="field-sub">留空為不限步數。合計所有候選分支的權重更新。</span></label>
+                  <label>輪數上限<input name="rounds" type="number" min="1" max="10000" value="4" placeholder="不限輪數"><span class="field-sub" id="adaptive-round-limit-help">留空為不限輪數。</span></label>
+                  <label>每分支每輪步數<input name="steps_per_round" type="number" min="1" max="10000000" value="40" required><span class="field-sub">每輪用這個預算訓練各分支，再評選權重。</span></label>
+                  <label>學習率<input name="learning_rate" type="number" min="0" step="any" value="0.0003" required><span class="field-sub">起始 AdamW 學習率。</span></label>
+                  <label>驗證間隔<input name="validation_every" type="number" min="1" max="10000000" value="20" required><span class="field-sub">每個分支每隔幾次更新驗證一次。輪末也會驗證。</span></label>
+                  <label>梯度累積步數<input name="accumulation_steps" type="number" min="1" max="32" value="1" required></label>
+                  <label>批次大小<input name="batch_size" type="number" min="1" max="4096" value="16" required></label>
+                  <label>訓練精度<select name="precision"><option value="q4">Q4</option><option value="fp32">FP32</option><option value="bf16">BF16（CUDA）</option></select></label>
+                </div>
+                <p class="form-summary"><span id="adaptive-budget-label">規劃更新步數</span><strong id="adaptive-budget">640</strong></p>
+              </div>
+              </div>
+              <div class="setting-group"><button class="primary" id="adaptive-start" type="submit">啟動研究</button></div>
+            </fieldset>
+            <p id="adaptive-form-error" class="notice error" role="alert" hidden></p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="testing-view" class="view" aria-labelledby="testing-title" hidden>
+      <header class="page-heading"><div><h1 id="testing-title">模型測試</h1><p>用已匯出的模型測試算式，查看整數驗證結果。</p></div></header>
+      <div class="test-grid">
+        <section class="panel test-input" aria-labelledby="input-title">
+          <div class="panel-heading">
+            <div><h2 id="input-title">推論輸入</h2><p>以十進位整數輸入 A、B、C。</p></div>
+            <button class="panel-toggle" type="button" data-panel-toggle="input-title" aria-expanded="true" aria-controls="test-form">收合</button>
+          </div>
+          <form id="test-form">
+            <label>模型名稱<select id="model-select-group" disabled><option value="">選擇模型</option></select></label>
+            <label hidden>匯出版本<select id="model-select" name="model" required disabled aria-describedby="saved-model-spec"></select></label>
+            <p id="saved-model-spec" class="field-note"></p>
+            <label>任務<select id="test-task" name="task">
+              <option value="reverse">反向分解 · C → A、B</option><option value="forward">正向乘法 · A、B → C</option>
+              <option value="complete_a">補全 A · B、C → A</option><option value="complete_b">補全 B · A、C → B</option>
+              <option value="validate">驗證關係 · A、B、C</option>
+            </select></label>
+            <div class="operand-grid">
+              <label>A<input name="a" inputmode="numeric" maxlength="1235" placeholder="未知" value="11"></label>
+              <label>B<input name="b" inputmode="numeric" maxlength="1235" placeholder="未知" value="13"></label>
+              <label>C<input name="c" inputmode="numeric" maxlength="1235" placeholder="未知" value="143"></label>
+            </div>
+            <label class="checkbox"><input name="inspect" type="checkbox">顯示各輪隱藏狀態</label>
+            <label>保存指定輪次快照<input name="snapshot_loop" type="number" min="0" max="16"></label>
+            <label>載入快照<input name="snapshot_file" type="file" accept="application/json,.json"></label>
+            <button type="submit" class="primary" id="test-button" disabled><span aria-hidden="true">▶</span> 執行測試</button>
+            <p class="notice error" id="test-error" role="alert" hidden></p>
+          </form>
+        </section>
+        <section class="panel test-result" aria-labelledby="result-title">
+          <div class="panel-heading">
+            <div><h2 id="result-title">推論結果</h2><p id="result-model">等待測試</p></div>
+            <div class="panel-actions">
+              <span class="status" id="result-status" role="status">待命</span>
+              <button class="panel-toggle" type="button" data-panel-toggle="result-title" aria-expanded="true" aria-controls="test-result-body">收合</button>
+            </div>
+          </div>
+          <div id="test-result-body">
+            <p id="result-empty" class="empty-state">執行測試後會在這裡顯示答案。</p>
+            <div class="result-content" id="result-content" hidden>
+              <p class="equation" id="result-equation"></p><p id="result-message"></p>
+              <dl class="result-evidence">
+                <div><dt>模型原始預測</dt><dd id="raw-prediction">—</dd></div>
+                <div><dt>驗證證據</dt><dd id="verification-evidence">—</dd></div>
+                <div><dt>模型／驗證時間</dt><dd id="execution-time">—</dd></div>
+              </dl>
+              <details class="panel-details" id="inspection" open hidden>
+                <summary>隱藏狀態</summary>
+                <button class="subtle" type="button" id="download-snapshot" hidden>下載快照</button>
+                <div class="table-scroll"><table><thead><tr><th>循環</th><th>RMS</th><th>變化 RMS</th><th>原始預測</th><th>候選 A、B、C</th></tr></thead><tbody id="inspection-rows"></tbody></table></div>
+              </details>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="maintenance-view" class="view" aria-labelledby="maintenance-title" hidden>
+      <header class="page-heading">
+        <div><h1 id="maintenance-title">維護</h1><p>管理實驗紀錄、已匯出的模型、Checkpoint 和研究紀錄。</p></div>
+        <button type="button" class="subtle" id="maintenance-refresh">重新整理</button>
+      </header>
+      <section class="panel maintenance-panel" aria-labelledby="maintenance-selection-title">
+        <div class="panel-heading">
+          <div><h2 id="maintenance-selection-title">選擇要維護的項目</h2></div>
+          <button class="panel-toggle" type="button" data-panel-toggle="maintenance-selection-title"
+            aria-expanded="true" aria-controls="maintenance-body">收合</button>
+        </div>
+        <div id="maintenance-body">
+          <label class="maintenance-kind">類型<select id="maintenance-kind">
+            <option value="model">模型</option>
+            <option value="run">實驗紀錄</option>
+            <option value="training-checkpoint">訓練 Checkpoint</option>
+            <option value="research-checkpoint">研究 Checkpoint</option>
+            <option value="study">研究紀錄</option>
+          </select></label>
+          <fieldset id="maintenance-choices" disabled>
+            <legend>項目</legend>
+            <p id="maintenance-selection-count" class="field-note" role="status"></p>
+            <div id="maintenance-items" class="maintenance-list"></div>
+          </fieldset>
+          <p id="maintenance-detail" class="field-note" hidden></p>
+          <form id="maintenance-rename" hidden>
+            <label>新模型名稱<input id="maintenance-name" required maxlength="80" autocomplete="off"></label>
+            <button class="primary" type="submit">重新命名模型</button>
+          </form>
+          <div class="maintenance-actions">
+            <button type="button" class="subtle danger" id="maintenance-delete" disabled>刪除選定項目</button>
+            <p id="maintenance-status" class="field-note" role="status"></p>
+          </div>
+          <p id="maintenance-error" class="notice error" role="alert" hidden></p>
+        </div>
+      </section>
+    </section>
+      <dialog id="maintenance-confirm" aria-labelledby="maintenance-confirm-title" aria-describedby="maintenance-confirm-message">
+        <form method="dialog">
+          <h2 id="maintenance-confirm-title">刪除選定項目</h2>
+          <p id="maintenance-confirm-message"></p>
+          <ul id="maintenance-confirm-items" class="maintenance-list"></ul>
+          <div class="maintenance-actions">
+            <button type="submit" value="cancel" class="subtle" autofocus>取消</button>
+            <button type="submit" value="delete" class="subtle danger">移到維護回收區</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog id="loop-confirm" aria-labelledby="loop-confirm-title">
+        <form method="dialog">
+          <h2 id="loop-confirm-title">停止 autoresearch 研究迴路</h2>
+          <p id="loop-confirm-message"></p>
+          <div class="maintenance-actions">
+            <button type="submit" value="cancel" class="subtle" autofocus>取消</button>
+            <button type="submit" value="stop" class="subtle danger">寫入停止要求</button>
+          </div>
+        </form>
+      </dialog>
+  </main>
+  <dialog id="resume-dialog" aria-labelledby="resume-title">
+    <div class="panel-heading"><div><h2 id="resume-title">從 Checkpoint 續訓</h2><p>沿用選定實驗的模型、訓練設定與資料。</p></div></div>
+    <form id="resume-form">
+      <label>實驗名稱<select id="resume-source-group" disabled><option value="">選擇實驗</option></select></label>
+      <label hidden>Checkpoint<select id="resume-source" name="run" required disabled aria-describedby="checkpoint-summary"></select></label>
+      <div id="checkpoint-summary" class="checkpoint-summary" role="status" hidden></div>
+      <fieldset id="resume-fields" disabled>
+        <label>目標總步數（選填）<input type="number" name="steps" min="1" max="1000000" step="1" placeholder="不限步數" aria-describedby="resume-steps-note"></label>
+        <p id="resume-steps-note" class="field-note">留空即持續訓練。填入的總步數包含已完成的步數。</p>
+        <label>單一運算裝置<select name="device" required></select></label>
+        <p id="resume-device-note" class="field-note" role="status" hidden></p>
+        <div id="resume-multi-gpu" class="gpu-picker" hidden>
+          <p id="resume-gpu-label" class="gpu-label">多卡裝置</p>
+          <div id="resume-gpu-options" class="gpu-options" role="group" aria-labelledby="resume-gpu-label"></div>
+          <p id="resume-gpu-order" class="field-note" aria-live="polite"></p>
+          <label hidden>各裝置區塊數<input name="blocks_per_device" placeholder="例如 48,40,40" autocomplete="off" disabled aria-describedby="resume-gpu-order resume-gpu-error"><span class="field-sub">依上方順序輸入，總和須等於獨立區塊數。</span></label>
+          <p id="resume-gpu-error" class="field-note field-error" aria-live="polite" hidden></p>
+        </div>
+        <label id="resume-offload-option" class="checkbox" hidden><input name="offload_activations" type="checkbox" disabled aria-describedby="resume-memory-help"> 將反向傳播暫存移至 RAM</label>
+        <p id="resume-memory-help" class="field-note" hidden>CUDA 記憶體不足時，會自動改用 RAM 並接續訓練。</p>
+      </fieldset>
+      <p id="resume-error" class="notice error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" id="resume-close" class="subtle">關閉</button><button type="submit" id="resume-submit" class="primary" disabled>開始續訓</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

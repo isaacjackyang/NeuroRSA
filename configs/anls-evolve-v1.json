@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "policy": "evolving",
+  "rounds": 2,
+  "steps_per_round": 1500,
+  "population": 4,
+  "growth_patience": 1,
+  "max_hidden": 96,
+  "max_blocks": 4,
+  "max_loops": 4,
+  "gate_tolerance": 0.02,
+  "learning": {
+    "task": "multiply",
+    "seed": 42,
+    "data_seed": 42,
+    "precision": "q4",
+    "model": {
+      "kind": "looped",
+      "hidden": 24,
+      "heads": 4,
+      "blocks": 2,
+      "loops": 2,
+      "modulus_bits": 16
+    },
+    "learning_rate": 0.0003,
+    "batch_size": 16,
+    "min_eval_examples_per_bucket": 16,
+    "min_held_out_per_bucket": 4,
+    "promote_exact_match": 0.8,
+    "promote_consecutive_windows": 2,
+    "regression_delta": 0.1,
+    "initial_mix": [
+      0.8,
+      0.15,
+      0.05
+    ],
+    "probe_every_windows": 2,
+    "probe_steps": 10,
+    "probe_batch": 8
+  }
+}

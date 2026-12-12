@@ -1,0 +1,6 @@
+{"id":"16-validation-factor-0001","label":"RSA","target":{"a":"149","b":"241","c":"35909"},"negative_reason":null,"negative_evidence":null}
+{"id":"16-validation-factor-0002","label":"RSA","target":{"a":"173","b":"193","c":"33389"},"negative_reason":null,"negative_evidence":null}
+{"id":"16-validation-factor-0003","label":"RSA","target":{"a":"179","b":"227","c":"40633"},"negative_reason":null,"negative_evidence":null}
+{"id":"16-validation-factor-0004","label":"RSA","target":{"a":"179","b":"241","c":"43139"},"negative_reason":null,"negative_evidence":null}
+{"id":"16-validation-factor-0005","label":"RSA","target":{"a":"193","b":"211","c":"40723"},"negative_reason":null,"negative_evidence":null}
+{"id":"16-validation-factor-0006","label":"RSA","target":{"a":"193","b":"227","c":"43811"},"negative_reason":null,"negative_evidence":null}

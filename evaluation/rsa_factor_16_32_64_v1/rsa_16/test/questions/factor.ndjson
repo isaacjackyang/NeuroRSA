@@ -1,0 +1,5 @@
+{"id":"16-test-factor-0001","modulus_bits":16,"task":"factor","input":{"a":null,"b":null,"c":"37327"}}
+{"id":"16-test-factor-0002","modulus_bits":16,"task":"factor","input":{"a":null,"b":null,"c":"40913"}}
+{"id":"16-test-factor-0003","modulus_bits":16,"task":"factor","input":{"a":null,"b":null,"c":"45649"}}
+{"id":"16-test-factor-0004","modulus_bits":16,"task":"factor","input":{"a":null,"b":null,"c":"43931"}}
+{"id":"16-test-factor-0005","modulus_bits":16,"task":"factor","input":{"a":null,"b":null,"c":"55973"}}

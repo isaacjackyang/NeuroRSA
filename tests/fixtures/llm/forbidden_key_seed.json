@@ -1,0 +1,5 @@
+{
+  "content": "{\"changed_key\": \"seed\", \"after_value\": 43, \"hypothesis\": \"修改隨機種子。\"}",
+  "finish_reason": "stop",
+  "http_status": 200
+}

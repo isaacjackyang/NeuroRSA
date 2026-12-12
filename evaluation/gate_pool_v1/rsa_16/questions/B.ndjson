@@ -1,0 +1,3 @@
+{"id":"gate-16-B-1","modulus_bits":16,"task":"factor","input":{"a":null,"b":null,"c":"299"}}
+{"id":"gate-16-B-2","modulus_bits":16,"task":"factor","input":{"a":null,"b":null,"c":"235"}}
+{"id":"gate-16-B-3","modulus_bits":16,"task":"factor","input":{"a":null,"b":null,"c":"15"}}

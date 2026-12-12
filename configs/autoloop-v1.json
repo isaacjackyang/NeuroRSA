@@ -1,0 +1,30 @@
+{
+ "schema_version": 1,
+ "tuning": {
+  "enabled": true,
+  "cycles": 2,
+  "budget_seconds": 600,
+  "max_minutes": 45,
+  "proposer": "grid",
+  "proposal_seed": 17,
+  "epsilon_primary": 0.01,
+  "epsilon_gate": 0.0,
+  "dataset_manifest": "dataset/dataset_v3/manifest.json",
+  "gate_pool": "evaluation/gate_pool_v1",
+  "stall_minutes": 90.0,
+  "dead_lock_minutes": 240.0
+ },
+ "evolve": {
+  "enabled": true,
+  "config": "configs/anls-evolve-v1.json",
+  "output": "runs/adaptive-v1/evolve-v1",
+  "stall_minutes": 240.0,
+  "max_disk_gb": 80.0
+ },
+ "resources": {
+  "min_free_vram_gb": 12.0,
+  "prefer_model": "5070",
+  "min_disk_gb": 60.0,
+  "lease_max_age_minutes": 720.0
+ }
+}

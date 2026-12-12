@@ -1,0 +1,11 @@
+{
+  "variants": [
+    "data-seed",
+    "data_seed",
+    "GATE-EVERY",
+    " SEED ",
+    "random_seed",
+    "seed_value"
+  ],
+  "hypothesis": "黑名單變體測試。"
+}

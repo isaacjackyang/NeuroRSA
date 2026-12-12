@@ -1,0 +1,5 @@
+{
+  "content": "{\"changed_key\": [\"hidden\", \"blocks\"], \"after_value\": 64, \"hypothesis\": \"一次改兩個鍵。\"}",
+  "finish_reason": "stop",
+  "http_status": 200
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task": "factor",
+  "profile_capacity": 16,
+  "positive": 16,
+  "negative": 16,
+  "factors_disjoint_from_gate_and_native_seed_42_train": true,
+  "source_toy16_manifest_sha256": "f20896f9dbc94c079e166ad332dc8daeac486bcb9d96cd91ba53dadc49c6c183",
+  "files": {
+    "questions": "questions/factor.ndjson",
+    "answers": "answer_keys/factor.ndjson",
+    "rows": 32,
+    "questions_sha256": "fe002aa6350d649b42d3b7fcd746ae1a4dc67433f48e43a4e285671e1ebd61df",
+    "answers_sha256": "62d93ef0277876b70b3a0a2f69e40025ec74b11b0befc41cecca6d9deb980e10"
+  }
+}

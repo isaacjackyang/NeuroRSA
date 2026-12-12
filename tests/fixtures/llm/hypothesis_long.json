@@ -1,0 +1,5 @@
+{
+  "content": "{\"changed_key\": \"hidden\", \"after_value\": 64, \"hypothesis\": \"This hypothesis is intentionally long to exercise truncation. This hypothesis is intentionally long to exercise truncation. This hypothesis is intentionally long to exercise truncation. This hypothesis is intentionally long to exercise truncation.\"}",
+  "finish_reason": "stop",
+  "http_status": 200
+}

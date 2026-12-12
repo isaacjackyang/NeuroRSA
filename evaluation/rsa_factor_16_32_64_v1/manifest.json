@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "task": "factor",
+  "input_fields": [
+    "c"
+  ],
+  "target_fields": [
+    "a",
+    "b"
+  ],
+  "source": "synthetic",
+  "profiles": {
+    "16": {
+      "prime_bits": 8,
+      "splits": {
+        "validation": {
+          "count": 6,
+          "questions": "rsa_16/validation/questions/factor.ndjson",
+          "questions_sha256": "a5ffa1e05c0162e53e9407370584c044a0d1a817456353138207396499b8c60f",
+          "answer_keys": "rsa_16/validation/answer_keys/factor.ndjson",
+          "answer_keys_sha256": "d5c2b8e996974cadcd26de1a5e9d38deef1da2601ab0c1a49633927c32c6540a"
+        },
+        "test": {
+          "count": 5,
+          "questions": "rsa_16/test/questions/factor.ndjson",
+          "questions_sha256": "65b28c5ff6381c8c1a660742d6c5acf687dcdadd26327d5694cb13d12daf3a85",
+          "answer_keys": "rsa_16/test/answer_keys/factor.ndjson",
+          "answer_keys_sha256": "daf10bcfc447aeb28ede2f79ccd4a67e50a554520b9383203567ef832f3b4339"
+        }
+      },
+      "selection": {
+        "data_seed": 42,
+        "adaptive_split_fractions": {
+          "train": 0.76,
+          "dev": 0.14,
+          "held_out": 0.1
+        },
+        "train_exclusion_configs": {
+          "runs/adaptive-v1/anls-20261209-085329-bc3d26/config.json": "6ab5f3c399a2e5e1cc6ccce542b9562a7c56cea821083f8a08ac3e3fe0e39c41",
+          "runs/adaptive-v1/anls-20261209-091954-10b82a/config.json": "6ddf50133fe79605064647c9a5f26a622dcb3513736dcbbe6321b96dcfd47206",
+          "runs/adaptive-v1/anls-20261209-094915-b26584/config.json": "3ecff27dc0abc8253aabb62df8be8f593c3472098db7bd78dbdaa7021325a25b",
+          "runs/adaptive-v1/anls-20261209-095027-e7d612/config.json": "062884589bb9ebf3445e1166872a2684c39d1c7758625500e7e9b4ad3211fbe6"
+        },
+        "archive_exclusion_files": {
+          "dataset/dataset_v3/native_16/test.ndjson": "7e73057c67a7b9d926b71041b6ec7c7dd9fa2a1ecaccc0b74b6bbb4a24d7e8c5",
+          "dataset/dataset_v3/native_16/train.ndjson": "f838462f04ee26deda9255f9840097243ba615f4aa8ea49c1a34601e2f6b3b13",
+          "dataset/dataset_v3/native_16/validation.ndjson": "89012a51e42cd62d08fbebc8b41df34d8e9ddae1fc75d7cfab801818c939d833",
+          "dataset/prepared_v1/toy16/test.jsonl": "7e73057c67a7b9d926b71041b6ec7c7dd9fa2a1ecaccc0b74b6bbb4a24d7e8c5",
+          "dataset/prepared_v1/toy16/train.jsonl": "f838462f04ee26deda9255f9840097243ba615f4aa8ea49c1a34601e2f6b3b13",
+          "dataset/prepared_v1/toy16/validation.jsonl": "89012a51e42cd62d08fbebc8b41df34d8e9ddae1fc75d7cfab801818c939d833",
+          "evaluation/blind_eval_16_v1/answer_keys/factor.ndjson": "62d93ef0277876b70b3a0a2f69e40025ec74b11b0befc41cecca6d9deb980e10",
+          "evaluation/blind_eval_16_v1/questions/factor.ndjson": "fe002aa6350d649b42d3b7fcd746ae1a4dc67433f48e43a4e285671e1ebd61df",
+          "evaluation/gate_pool_v1/rsa_16/answer_keys/A.ndjson": "f4d551341f86348138cece177b00dd45e5664ba722eed12af064a859c0d6f735",
+          "evaluation/gate_pool_v1/rsa_16/answer_keys/B.ndjson": "7af4830d93f2894d0ae1b1f9f56e1b762855327893b6e85df01979217d6c7a89",
+          "evaluation/gate_pool_v1/rsa_16/answer_keys/C.ndjson": "e41fa57d4887c2d02a89deb69782fa17cc136870a8cecbe766d04384532fb2e6",
+          "evaluation/gate_pool_v1/rsa_16/answer_keys/D.ndjson": "b810ed8838095ed37769b9b24678f8e53d2c921e663a83bc5bb44f3be67739eb",
+          "evaluation/gate_pool_v1/rsa_16/answer_keys/E.ndjson": "c81db6f9da1e807aef02aadf8ef238164f0107c736e922a785bc0520378867f3",
+          "evaluation/gate_pool_v1/rsa_16/questions/A.ndjson": "a79eb42eb0e962ec9fece3ba77a841ca1f35a4ddea1559a210e2bea71cf66312",
+          "evaluation/gate_pool_v1/rsa_16/questions/B.ndjson": "498d80277764095cfd074169a128377c1e74ab87ef29b54ada3eab4b757a9ea9",
+          "evaluation/gate_pool_v1/rsa_16/questions/C.ndjson": "a3e72df7bda307d600f3a1fb2f8ae6b4c8aa9c42081ca43ec5d41cd7a2f4265f",
+          "evaluation/gate_pool_v1/rsa_16/questions/D.ndjson": "38471f227f009eeef32f21743e0a24f1a5bfe8690bd53b5c5572ff4327ef1941",
+          "evaluation/gate_pool_v1/rsa_16/questions/E.ndjson": "53c028226741b3924712c1997e2171b59e0dbe2ebaa03d332ab646cb99b74c26"
+        },
+        "distinct_run_train_exclusion_files": {
+          "runs/baseline-verify-1024d32/dataset/train.jsonl": "f838462f04ee26deda9255f9840097243ba615f4aa8ea49c1a34601e2f6b3b13",
+          "runs/research-v01-check-20261207/looped-seed-42/dataset/train.jsonl": "671a4bc253763d1788572d76967a055e41ce13467e00c83ceacc5dbf7370db1d"
+        },
+        "factor_overlap_between_splits": false
+      }
+    },
+    "32": {
+      "prime_bits": 16,
+      "splits": {
+        "validation": {
+          "count": 256,
+          "questions": "rsa_32/validation/questions/factor.ndjson",
+          "questions_sha256": "e77641a520eb00fa23943a7b3ca55823d84301ac29de8db79f7cffd495364d1c",
+          "answer_keys": "rsa_32/validation/answer_keys/factor.ndjson",
+          "answer_keys_sha256": "b6dbc617bac381b8cc4acb2fb758f98bd7749c7a6d733c00711a397169bad564"
+        },
+        "test": {
+          "count": 256,
+          "questions": "rsa_32/test/questions/factor.ndjson",
+          "questions_sha256": "0712707cb2d7b19eaf72f4e18b0c0afb17658230e87e0dd62aa92dfddad9fc94",
+          "answer_keys": "rsa_32/test/answer_keys/factor.ndjson",
+          "answer_keys_sha256": "fc0c5735b2352e852e96caf363de4831f22ec67ffd769d7d1eeb1a1c3b3f2a78"
+        }
+      },
+      "seed": 320032,
+      "excluded_factor_source": {
+        "manifest": "evaluation/rsa_32_64_v1/manifest.json",
+        "sha256": "b810d2ea575f93f729843e21b365c8c9a1d43a65942b1d4e1889caa39f7a441d"
+      }
+    },
+    "64": {
+      "prime_bits": 32,
+      "splits": {
+        "validation": {
+          "count": 256,
+          "questions": "rsa_64/validation/questions/factor.ndjson",
+          "questions_sha256": "62a0a503bce513e7ceb89bdf67ed78171e95d2d18231c16d8e920f19855c2651",
+          "answer_keys": "rsa_64/validation/answer_keys/factor.ndjson",
+          "answer_keys_sha256": "7131f4b8b09eb57ddce1944af97608dc2eb1eb9cbcda351790daf2fa1dce4ef2"
+        },
+        "test": {
+          "count": 256,
+          "questions": "rsa_64/test/questions/factor.ndjson",
+          "questions_sha256": "107ce95368bc53b1ecd611a23fbd2a24acba39258b0d2a6885e7b240fcf4eb62",
+          "answer_keys": "rsa_64/test/answer_keys/factor.ndjson",
+          "answer_keys_sha256": "3a20bc1c4c95543c4bc84eb5ab1e6977ffa47a2862d253b862837ab6a274044f"
+        }
+      },
+      "seed": 640064,
+      "excluded_factor_source": {
+        "manifest": "evaluation/rsa_32_64_v1/manifest.json",
+        "sha256": "b810d2ea575f93f729843e21b365c8c9a1d43a65942b1d4e1889caa39f7a441d"
+      }
+    }
+  }
+}

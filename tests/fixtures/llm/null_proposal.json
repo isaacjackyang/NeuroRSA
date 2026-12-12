@@ -1,0 +1,5 @@
+{
+  "content": "{\"changed_key\": null, \"after_value\": null, \"hypothesis\": \"值域已充分探索，目前無值得嘗試的新提案。\"}",
+  "finish_reason": "stop",
+  "http_status": 200
+}

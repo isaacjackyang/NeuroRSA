@@ -1,0 +1,32 @@
+{"id":"blind16-factor-0001","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"101"}}
+{"id":"blind16-factor-0002","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"119"}}
+{"id":"blind16-factor-0003","label":"RSA","target":{"a":"149","b":"179","c":"26671"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0004","label":"RSA","target":{"a":"61","b":"163","c":"9943"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0005","label":"RSA","target":{"a":"53","b":"163","c":"8639"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0006","label":"RSA","target":{"a":"53","b":"149","c":"7897"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0007","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"93"}}
+{"id":"blind16-factor-0008","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"183"}}
+{"id":"blind16-factor-0009","label":"RSA","target":{"a":"193","b":"223","c":"43039"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0010","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"185"}}
+{"id":"blind16-factor-0011","label":"RSA","target":{"a":"61","b":"149","c":"9089"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0012","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"207"}}
+{"id":"blind16-factor-0013","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"231"}}
+{"id":"blind16-factor-0014","label":"RSA","target":{"a":"61","b":"239","c":"14579"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0015","label":"RSA","target":{"a":"53","b":"239","c":"12667"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0016","label":"RSA","target":{"a":"61","b":"193","c":"11773"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0017","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"191"}}
+{"id":"blind16-factor-0018","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"113"}}
+{"id":"blind16-factor-0019","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"99"}}
+{"id":"blind16-factor-0020","label":"RSA","target":{"a":"163","b":"179","c":"29177"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0021","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"171"}}
+{"id":"blind16-factor-0022","label":"RSA","target":{"a":"149","b":"223","c":"33227"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0023","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"163"}}
+{"id":"blind16-factor-0024","label":"RSA","target":{"a":"179","b":"239","c":"42781"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0025","label":"RSA","target":{"a":"179","b":"193","c":"34547"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0026","label":"RSA","target":{"a":"163","b":"223","c":"36349"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0027","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"95"}}
+{"id":"blind16-factor-0028","label":"RSA","target":{"a":"53","b":"193","c":"10229"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0029","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"109"}}
+{"id":"blind16-factor-0030","label":"RSA","target":{"a":"223","b":"239","c":"53297"},"negative_reason":null,"negative_evidence":null}
+{"id":"blind16-factor-0031","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"209"}}
+{"id":"blind16-factor-0032","label":"not RSA","target":null,"negative_reason":"square_modulus","negative_evidence":{"square_root":"89"}}

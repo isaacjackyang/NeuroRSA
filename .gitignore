@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-cuda/
+.pytest_cache/
+/runs/
+/dataset/
+/_backups/
+/_backup_pre_harvest_*/
+*.log
+.hermes/

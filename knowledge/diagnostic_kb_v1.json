@@ -1,0 +1,3118 @@
+{
+ "schema_version": 1,
+ "kb_version": "v1",
+ "generated_utc": "2026-12-11T10:36:41+00:00",
+ "source": {
+  "file": "F:\\Downloads\\Neural_Network_Diagnostic_Knowledge_Base.html",
+  "title": "Neural Network Diagnostic Knowledge Base",
+  "sha256": "74d8cd3589c69983e700012e48ea3f47b12daebcf5dfaef940d0a1ffeb3e240c",
+  "counts": {
+   "groups": 15,
+   "rules": 175
+  }
+ },
+ "discipline": [
+  "所有可能原因均為待檢驗假設，處置不是固定因果法則",
+  "未有實測模型或統一門檻；表格是工程建議",
+  "不得只以 Loss 停滯判定容量不足",
+  "封存測驗集不能被自動搜尋反覆利用"
+ ],
+ "rule_spec_fields": [
+  "規則正式規格應另含類別、觸發條件、指標、候選原因、診斷實驗、處置、優先級、預算、驗收門檻、回滾、歷史與信心",
+  "決策系統需累積實驗紀錄，且不得因反覆看見同一驗證集而誤認泛化"
+ ],
+ "priorities": [
+  {
+   "priority": "P0",
+   "domain": "安全與正確性",
+   "action": "非有限數值、非法資料、程式錯誤，停止更新"
+  },
+  {
+   "priority": "P1",
+   "domain": "訓練與最佳化",
+   "action": "梯度、LR、optimizer、初始化"
+  },
+  {
+   "priority": "P2",
+   "domain": "資料",
+   "action": "品質、洩漏、分布、取樣"
+  },
+  {
+   "priority": "P3",
+   "domain": "目標與評估",
+   "action": "Loss、Exact Match、任務衝突"
+  },
+  {
+   "priority": "P4",
+   "domain": "架構診斷",
+   "action": "深度、寬度、FFN、attention、loop 的對照實驗"
+  },
+  {
+   "priority": "P5",
+   "domain": "實體結構變更",
+   "action": "成長、剪枝、蒸餾；先分支再驗證"
+  },
+  {
+   "priority": "P6",
+   "domain": "架構重設",
+   "action": "有充足證據與預算才更換運算機制"
+  }
+ ],
+ "groups": [
+  {
+   "id": "01",
+   "title": "Loss 損失函數",
+   "rules": [
+    {
+     "id": "01-01",
+     "obs": "Training Loss 高、Validation Loss 高",
+     "cause": "欠擬合、訓練不足或最佳化問題",
+     "test": "單批次過擬合、LR sweep、容量對照",
+     "act": "先排查訓練，再考慮擴張"
+    },
+    {
+     "id": "01-02",
+     "obs": "Training Loss 低、Validation Loss 高",
+     "cause": "過擬合或分布差異",
+     "test": "同分布驗證、資料交集、學習曲線",
+     "act": "增加資料多樣性、正則化或早停"
+    },
+    {
+     "id": "01-03",
+     "obs": "Loss 從開始就不下降",
+     "cause": "梯度中斷、標註或程式錯誤",
+     "test": "單批次過擬合、檢查目標與梯度",
+     "act": "修正流程，再調 LR"
+    },
+    {
+     "id": "01-04",
+     "obs": "Loss 不斷震盪",
+     "cause": "LR 過大、梯度噪音",
+     "test": "LR sweep、平滑曲線、梯度範數",
+     "act": "降低 LR、測試有效 batch"
+    },
+    {
+     "id": "01-05",
+     "obs": "Loss 突然暴增",
+     "cause": "異常 batch、數值或梯度爆炸",
+     "test": "定位 batch、檢查前後 checkpoint",
+     "act": "跳過非法更新、修正原因"
+    },
+    {
+     "id": "01-06",
+     "obs": "Loss 出現 NaN 或 Inf",
+     "cause": "溢位、非法運算",
+     "test": "定位首個非有限張量",
+     "act": "停止更新、回滾、修正精度或運算"
+    },
+    {
+     "id": "01-07",
+     "obs": "Loss 長期停滯",
+     "cause": "最佳化瓶頸、容量不足",
+     "test": "LR sweep、更新比例、容量 probe",
+     "act": "先調訓練，再做容量實驗"
+    },
+    {
+     "id": "01-08",
+     "obs": "Loss 下降但 Accuracy 不變",
+     "cause": "指標不一致、信心改變",
+     "test": "查看 logits、錯誤類型、評估程式",
+     "act": "檢查訓練目標與解碼"
+    },
+    {
+     "id": "01-09",
+     "obs": "Loss 下降但實際能力變差",
+     "cause": "捷徑、任務權重失衡",
+     "test": "逐任務獨立測試",
+     "act": "修改資料、目標或權重"
+    },
+    {
+     "id": "01-10",
+     "obs": "Validation Loss 低於 Training Loss",
+     "cause": "Dropout、資料難度不同、洩漏",
+     "test": "統一 eval 模式與樣本難度",
+     "act": "排查洩漏與評估差異"
+    },
+    {
+     "id": "01-11",
+     "obs": "每次訓練結果差異大",
+     "cause": "初始化敏感、抽樣或非確定性",
+     "test": "多 seed、固定資料與環境",
+     "act": "報告分布、改善穩定性"
+    },
+    {
+     "id": "01-12",
+     "obs": "Loss 接近零但答案仍錯",
+     "cause": "平均指標掩蓋局部錯誤",
+     "test": "Exact Match、逐題與自由生成測試",
+     "act": "加入整題驗證"
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "title": "Gradient 梯度",
+   "rules": [
+    {
+     "id": "02-01",
+     "obs": "所有層梯度接近零",
+     "cause": "梯度消失、計算圖中斷或已收斂",
+     "test": "檢查 loss、grad、更新幅度",
+     "act": "修正反傳或確認已達標"
+    },
+    {
+     "id": "02-02",
+     "obs": "前面幾層梯度很小",
+     "cause": "訊號衰減或尺度差異",
+     "test": "逐層相對梯度、殘差路徑",
+     "act": "檢查 normalization 與初始化"
+    },
+    {
+     "id": "02-03",
+     "obs": "梯度突然極大",
+     "cause": "梯度爆炸或異常資料",
+     "test": "裁切前範數、異常 batch",
+     "act": "修正原因、clipping、降低 LR"
+    },
+    {
+     "id": "02-04",
+     "obs": "某層梯度始終為零",
+     "cause": "凍結、未參與計算",
+     "test": "requires_grad、hook、計算圖",
+     "act": "修正參數連接或凍結策略"
+    },
+    {
+     "id": "02-05",
+     "obs": "新增 Block 梯度長期為零",
+     "cause": "初始化阻斷學習",
+     "test": "分支輸出投影與梯度追蹤",
+     "act": "修正初始化；區分暫時零梯度"
+    },
+    {
+     "id": "02-06",
+     "obs": "更新方向差異很大",
+     "cause": "batch 噪音或任務衝突",
+     "test": "梯度 cosine、不同 batch",
+     "act": "測試 batch 與任務取樣"
+    },
+    {
+     "id": "02-07",
+     "obs": "梯度正常但權重未變",
+     "cause": "optimizer 漏參數、精度不足",
+     "test": "比較 step 前後權重",
+     "act": "修正 optimizer 或精度"
+    },
+    {
+     "id": "02-08",
+     "obs": "梯度長期被裁切",
+     "cause": "門檻、LR、尺度不適當",
+     "test": "裁切率、裁切前範數",
+     "act": "重新校準 clipping 與 LR"
+    },
+    {
+     "id": "02-09",
+     "obs": "不同任務梯度方向相反",
+     "cause": "多任務衝突",
+     "test": "逐任務梯度 cosine",
+     "act": "調權重、測試 PCGrad"
+    },
+    {
+     "id": "02-10",
+     "obs": "新層梯度遠高於舊層",
+     "cause": "新舊結構尚未適應",
+     "test": "相對梯度及更新比例",
+     "act": "分層 LR、warmup"
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "title": "Weight 權重",
+   "rules": [
+    {
+     "id": "03-01",
+     "obs": "權重長期完全不變",
+     "cause": "凍結、optimizer 未更新",
+     "test": "參數群組及更新差分",
+     "act": "修正更新流程"
+    },
+    {
+     "id": "03-02",
+     "obs": "權重數值持續增大",
+     "cause": "尺度漂移、最佳化不穩",
+     "test": "權重範數與 loss",
+     "act": "檢查 normalization、weight decay"
+    },
+    {
+     "id": "03-03",
+     "obs": "大量權重接近零",
+     "cause": "可能存在稀疏性",
+     "test": "activation-aware 分數、消融",
+     "act": "先測重要性再剪枝"
+    },
+    {
+     "id": "03-04",
+     "obs": "多組權重高度相似",
+     "cause": "冗餘或對稱",
+     "test": "輸出相關性、聯合消融",
+     "act": "測試剪枝或打破對稱"
+    },
+    {
+     "id": "03-05",
+     "obs": "新增神經元始終相同",
+     "cause": "對稱未打破",
+     "test": "比較梯度與權重差分",
+     "act": "採用非對稱初始化"
+    },
+    {
+     "id": "03-06",
+     "obs": "某層權重範數異常",
+     "cause": "層間尺度失衡",
+     "test": "相對尺度與 activation",
+     "act": "檢查初始化及正規化"
+    },
+    {
+     "id": "03-07",
+     "obs": "權重變化大但 Loss 不降",
+     "cause": "更新方向不佳",
+     "test": "LR sweep、optimizer 對照",
+     "act": "調整 LR 或最佳化器"
+    },
+    {
+     "id": "03-08",
+     "obs": "權重變化小但能力進步",
+     "cause": "正常精細調整",
+     "test": "驗證曲線、更新比例",
+     "act": "維持策略，不必強制增加 LR"
+    },
+    {
+     "id": "03-09",
+     "obs": "剪除小權重後能力驟降",
+     "cause": "大小不能代表功能",
+     "test": "比較 Taylor、activation、消融",
+     "act": "回滾並改用重要性評估"
+    },
+    {
+     "id": "03-10",
+     "obs": "擴張後舊權重快速改變",
+     "cause": "原能力可能被覆寫",
+     "test": "舊任務 Gate、權重差分",
+     "act": "分層 LR、replay 或蒸餾"
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "title": "Activation 激活值",
+   "rules": [
+    {
+     "id": "04-01",
+     "obs": "大量 ReLU 神經元永遠輸出零",
+     "cause": "Dead neuron 或資料分布",
+     "test": "跨資料激活率、梯度",
+     "act": "調整初始化或激活函數"
+    },
+    {
+     "id": "04-02",
+     "obs": "Activation 過大",
+     "cause": "訊號放大、數值不穩",
+     "test": "分位數、殘差分支尺度",
+     "act": "檢查 RMSNorm、LayerNorm"
+    },
+    {
+     "id": "04-03",
+     "obs": "Activation 長期接近零",
+     "cause": "訊號衰減",
+     "test": "逐層尺度與梯度",
+     "act": "檢查初始化、殘差路徑"
+    },
+    {
+     "id": "04-04",
+     "obs": "不同輸入產生近似 Activation",
+     "cause": "表徵坍縮或任務不敏感",
+     "test": "有效秩、輸入對照",
+     "act": "檢查目標與資料"
+    },
+    {
+     "id": "04-05",
+     "obs": "部分 FFN 通道幾乎不活動",
+     "cause": "可能冗餘或罕見功能",
+     "test": "長尾與跨任務消融",
+     "act": "驗證後才剪枝"
+    },
+    {
+     "id": "04-06",
+     "obs": "多組 FFN 通道高度相關",
+     "cause": "可能功能重疊",
+     "test": "相關性、SVD、聯合消融",
+     "act": "測試結構化剪枝"
+    },
+    {
+     "id": "04-07",
+     "obs": "少數通道數值遠高於其他通道",
+     "cause": "activation outlier",
+     "test": "分位數、量化敏感性",
+     "act": "保護敏感通道或調精度"
+    },
+    {
+     "id": "04-08",
+     "obs": "訓練與推論 Activation 不同",
+     "cause": "模式差異或實作錯誤",
+     "test": "固定輸入比較 train/eval",
+     "act": "檢查 dropout 等模式差異"
+    },
+    {
+     "id": "04-09",
+     "obs": "新舊 Block 輸出尺度差異大",
+     "cause": "擴張後尺度失衡",
+     "test": "殘差分支尺度與 logits",
+     "act": "校準並漸進訓練"
+    },
+    {
+     "id": "04-10",
+     "obs": "隱藏表徵有效秩下降",
+     "cause": "表徵利用不足或正常壓縮",
+     "test": "固定樣本有效秩、任務能力",
+     "act": "先確認能力損失再調整"
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "title": "Attention 注意力",
+   "rules": [
+    {
+     "id": "05-01",
+     "obs": "Attention 幾乎均勻",
+     "cause": "可能未辨識相關資訊",
+     "test": "與基準 entropy、任務消融比較",
+     "act": "檢查 Q/K、位置編碼與 mask"
+    },
+    {
+     "id": "05-02",
+     "obs": "Attention 集中於單一 token",
+     "cause": "特殊 token 或注意力集中",
+     "test": "查看 attention map、消融",
+     "act": "先確認是否真的影響能力"
+    },
+    {
+     "id": "05-03",
+     "obs": "多 Head 行為相似",
+     "cause": "可能冗餘",
+     "test": "相關性及聯合消融",
+     "act": "測試 head pruning"
+    },
+    {
+     "id": "05-04",
+     "obs": "移除某 Head 後能力不變",
+     "cause": "可能非必要",
+     "test": "跨任務及長尾 Gate",
+     "act": "列入剪枝候選"
+    },
+    {
+     "id": "05-05",
+     "obs": "移除某 Head 後特定任務失敗",
+     "cause": "可能有專門功能",
+     "test": "重複消融、逐任務測試",
+     "act": "保護該 Head"
+    },
+    {
+     "id": "05-06",
+     "obs": "短序列正常、長序列失敗",
+     "cause": "位置編碼或長度泛化",
+     "test": "長度曲線、mask 與 RoPE 測試",
+     "act": "調整長序列訓練或位置策略"
+    },
+    {
+     "id": "05-07",
+     "obs": "無法建立遠距 token 關係",
+     "cause": "資訊路徑或資料不足",
+     "test": "控制距離的合成測驗",
+     "act": "比較位置及 attention 架構"
+    },
+    {
+     "id": "05-08",
+     "obs": "增加 Head 數量但無提升",
+     "cause": "維度變小、冗餘",
+     "test": "固定參數量對照 head dimension",
+     "act": "重新配置 Head"
+    },
+    {
+     "id": "05-09",
+     "obs": "Attention logits 過大",
+     "cause": "Q/K 尺度失衡",
+     "test": "logit 分布、softmax entropy",
+     "act": "檢查 scaling 與 QK normalization"
+    },
+    {
+     "id": "05-10",
+     "obs": "修改 mask 後能力異常",
+     "cause": "可見性錯誤",
+     "test": "小張量 mask 測試、因果性測試",
+     "act": "修正 causal mask"
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "title": "Architecture 模型形狀",
+   "rules": [
+    {
+     "id": "06-01",
+     "obs": "簡單任務正常、複雜任務失敗",
+     "cause": "深度、資料或演算法瓶頸",
+     "test": "固定算力深度及資料對照",
+     "act": "有證據才增加 Block"
+    },
+    {
+     "id": "06-02",
+     "obs": "多種特徵難以同時表示",
+     "cause": "表徵容量可能不足",
+     "test": "寬度 probe、有效秩、控制實驗",
+     "act": "測試 hidden dimension 擴張"
+    },
+    {
+     "id": "06-03",
+     "obs": "增加深度後能力提升",
+     "cause": "可能深度瓶頸",
+     "test": "多 seed、等預算對照",
+     "act": "優先深度擴張"
+    },
+    {
+     "id": "06-04",
+     "obs": "增加寬度後能力提升",
+     "cause": "可能寬度瓶頸",
+     "test": "控制參數與 FLOPs",
+     "act": "優先寬度擴張"
+    },
+    {
+     "id": "06-05",
+     "obs": "增加 FFN 後能力提升",
+     "cause": "可能非線性容量瓶頸",
+     "test": "固定其他形狀對照",
+     "act": "擴張 FFN"
+    },
+    {
+     "id": "06-06",
+     "obs": "增加 Head 後能力提升",
+     "cause": "注意力配置可能有益",
+     "test": "控制 head dimension 與參數",
+     "act": "調整 Head 配置"
+    },
+    {
+     "id": "06-07",
+     "obs": "增加所有參數後能力不變",
+     "cause": "架構、資料或目標問題",
+     "test": "與同尺寸從零訓練對照",
+     "act": "停止盲目擴張"
+    },
+    {
+     "id": "06-08",
+     "obs": "大模型更難收斂",
+     "cause": "最佳化條件改變",
+     "test": "LR、初始化、更新比例",
+     "act": "重新調整訓練配置"
+    },
+    {
+     "id": "06-09",
+     "obs": "後半部 Block 大量冗餘",
+     "cause": "深度可能過大",
+     "test": "逐層及聯合消融",
+     "act": "測試深度剪枝"
+    },
+    {
+     "id": "06-10",
+     "obs": "FFN 通道可大量移除",
+     "cause": "寬度可能過大",
+     "test": "跨任務消融及恢復訓練",
+     "act": "測試 FFN 剪枝"
+    },
+    {
+     "id": "06-11",
+     "obs": "容量增加但泛化下降",
+     "cause": "過擬合或配置不適當",
+     "test": "學習曲線、同算力對照",
+     "act": "調整資料與正則化"
+    },
+    {
+     "id": "06-12",
+     "obs": "同參數量改形狀後能力提升",
+     "cause": "配置效率可能不同",
+     "test": "多 seed、同預算對照",
+     "act": "架構搜尋"
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "title": "Looped Transformer 循環",
+   "rules": [
+    {
+     "id": "07-01",
+     "obs": "增加 Loop 後準確率提升",
+     "cause": "額外運算可能有益",
+     "test": "loop sweep、相同資料",
+     "act": "測試更高運算預算"
+    },
+    {
+     "id": "07-02",
+     "obs": "增加 Loop 後能力下降",
+     "cause": "過度運算或狀態失穩",
+     "test": "逐 loop 能力與狀態",
+     "act": "減少 loop 或測試停止機制"
+    },
+    {
+     "id": "07-03",
+     "obs": "每次 Loop 輸出近似相同",
+     "cause": "已收斂或運算停滯",
+     "test": "狀態差分、逐 loop loss",
+     "act": "依能力判斷是否調整狀態更新"
+    },
+    {
+     "id": "07-04",
+     "obs": "每次 Loop 輸出劇烈變化",
+     "cause": "循環不穩定",
+     "test": "狀態範數與變化率",
+     "act": "測試 residual scaling、normalization"
+    },
+    {
+     "id": "07-05",
+     "obs": "後續 Loop 梯度接近零",
+     "cause": "循環梯度衰減",
+     "test": "逐 loop 梯度與反傳圖",
+     "act": "檢查梯度路徑"
+    },
+    {
+     "id": "07-06",
+     "obs": "訓練 Loop 正常、推論增加後失敗",
+     "cause": "循環次數分布外泛化",
+     "test": "不同 loop 長度驗證",
+     "act": "混合 loop 次數訓練"
+    },
+    {
+     "id": "07-07",
+     "obs": "簡單任務消耗過多 Loop",
+     "cause": "固定運算預算不合理",
+     "test": "成本與難度曲線",
+     "act": "自適應運算或提前停止"
+    },
+    {
+     "id": "07-08",
+     "obs": "複雜任務 Loop 不足",
+     "cause": "計算深度可能受限",
+     "test": "loop 與資料難度對照",
+     "act": "動態運算預算"
+    },
+    {
+     "id": "07-09",
+     "obs": "不同 Loop 重複相同錯誤",
+     "cause": "未學會迭代修正",
+     "test": "中間狀態、輔助目標測試",
+     "act": "測試中間監督"
+    },
+    {
+     "id": "07-10",
+     "obs": "共享權重後能力下降",
+     "cause": "階段可能需不同功能",
+     "test": "部分共享與獨立 block 對照",
+     "act": "部分權重共享"
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "title": "Dataset 訓練資料",
+   "rules": [
+    {
+     "id": "08-01",
+     "obs": "訓練集全對、測驗集大量錯",
+     "cause": "記憶或分布差異",
+     "test": "獨立測驗、資料交集",
+     "act": "重建資料分割"
+    },
+    {
+     "id": "08-02",
+     "obs": "增加資料後能力無改善",
+     "cause": "重複、資訊不足或訓練不足",
+     "test": "去重統計、等步數與等 token 對照",
+     "act": "增加多樣性"
+    },
+    {
+     "id": "08-03",
+     "obs": "增加資料後能力下降",
+     "cause": "噪音、標註或分布變化",
+     "test": "資料抽驗、分組評估",
+     "act": "Dataset audit"
+    },
+    {
+     "id": "08-04",
+     "obs": "特定類型錯誤率高",
+     "cause": "資料不均或任務困難",
+     "test": "分組統計",
+     "act": "補充代表性樣本"
+    },
+    {
+     "id": "08-05",
+     "obs": "只輸出最常見答案",
+     "cause": "類別失衡或捷徑",
+     "test": "混淆矩陣、平衡測試",
+     "act": "調整 sampling 或 loss"
+    },
+    {
+     "id": "08-06",
+     "obs": "依賴固定輸入格式",
+     "cause": "格式偏誤",
+     "test": "語義等價格式測驗",
+     "act": "增加格式變化"
+    },
+    {
+     "id": "08-07",
+     "obs": "改變數字位置後失敗",
+     "cause": "位置捷徑或輸入語義改變",
+     "test": "等價排列與位置測驗",
+     "act": "隨機化合法排列"
+    },
+    {
+     "id": "08-08",
+     "obs": "相似輸入出現矛盾答案",
+     "cause": "標註不一致或語義差異",
+     "test": "重算標籤、檢查規格",
+     "act": "建立標註驗證器"
+    },
+    {
+     "id": "08-09",
+     "obs": "少量資料得極高測驗分數",
+     "cause": "洩漏或任務簡單",
+     "test": "去重、獨立生成測試",
+     "act": "隔離資料與評估"
+    },
+    {
+     "id": "08-10",
+     "obs": "罕見情況表現差",
+     "cause": "長尾不足",
+     "test": "分層長尾測試",
+     "act": "補充 edge case"
+    },
+    {
+     "id": "08-11",
+     "obs": "隨機分割正常、其他分割失敗",
+     "cause": "分布依賴",
+     "test": "group split、OOD",
+     "act": "改進分割與資料分布"
+    },
+    {
+     "id": "08-12",
+     "obs": "增加資料邊際效益降低",
+     "cause": "重複或飽和",
+     "test": "資料消融與學習曲線",
+     "act": "測試 hard example mining"
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "title": "Generalization 學會與背誦",
+   "rules": [
+    {
+     "id": "09-01",
+     "obs": "已知題目全對、未知題目全錯",
+     "cause": "記憶或分布差異",
+     "test": "同分布獨立新題",
+     "act": "改進資料與泛化目標"
+    },
+    {
+     "id": "09-02",
+     "obs": "新數字組合可以答對",
+     "cause": "可能學會組合規則",
+     "test": "獨立多樣組合與邊界題",
+     "act": "擴大泛化測驗"
+    },
+    {
+     "id": "09-03",
+     "obs": "短位元正常、長位元失敗",
+     "cause": "長度泛化不足",
+     "test": "未見長度曲線",
+     "act": "長度課程與外推測試"
+    },
+    {
+     "id": "09-04",
+     "obs": "中間長度正常、極端長度失敗",
+     "cause": "OOD 泛化不足",
+     "test": "邊界和長度分組",
+     "act": "加入極端案例與獨立測試"
+    },
+    {
+     "id": "09-05",
+     "obs": "改變輸入順序就失敗",
+     "cause": "未學會對稱性或語義改變",
+     "test": "合法交換測驗",
+     "act": "對稱性資料與目標"
+    },
+    {
+     "id": "09-06",
+     "obs": "能回答結果但無法逆向",
+     "cause": "只學到單向映射或逆向較難",
+     "test": "正逆向獨立評估",
+     "act": "分別訓練，不假定等難度"
+    },
+    {
+     "id": "09-07",
+     "obs": "訓練滿分後測驗突然進步",
+     "cause": "可能 Grokking",
+     "test": "持續觀察驗證集與多 seed",
+     "act": "在預算內延長訓練"
+    },
+    {
+     "id": "09-08",
+     "obs": "只會固定解題步驟",
+     "cause": "可能缺乏演算法泛化",
+     "test": "改變問題結構與中間狀態",
+     "act": "多種合法解法與任務變體"
+    },
+    {
+     "id": "09-09",
+     "obs": "常見數字正常、罕見數字失敗",
+     "cause": "分布偏誤",
+     "test": "平衡隨機及邊界題",
+     "act": "改善資料分布"
+    },
+    {
+     "id": "09-10",
+     "obs": "隨機測驗良好、極端案例失敗",
+     "cause": "邊界條件不足",
+     "test": "adversarial / edge test",
+     "act": "補充邊界資料"
+    },
+    {
+     "id": "09-11",
+     "obs": "答案正確但中間步驟錯",
+     "cause": "捷徑、表示不同或評估錯誤",
+     "test": "驗證中間結果與合法替代解",
+     "act": "必要時加入中間監督"
+    },
+    {
+     "id": "09-12",
+     "obs": "能力只在固定 seed 出現",
+     "cause": "結果不穩定",
+     "test": "多 seed 重複",
+     "act": "報告變異與穩定性"
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "title": "Continual Learning 多任務與持續學習",
+   "rules": [
+    {
+     "id": "10-01",
+     "obs": "學會 B 後忘記 A",
+     "cause": "災難性遺忘",
+     "test": "A/B 獨立回歸測試",
+     "act": "replay、蒸餾"
+    },
+    {
+     "id": "10-02",
+     "obs": "A 進步但 B 退步",
+     "cause": "任務衝突或取樣失衡",
+     "test": "逐任務 loss 與梯度",
+     "act": "調整任務權重"
+    },
+    {
+     "id": "10-03",
+     "obs": "A/B 皆比單獨訓練差",
+     "cause": "negative transfer",
+     "test": "同算力單任務對照",
+     "act": "分析共享結構"
+    },
+    {
+     "id": "10-04",
+     "obs": "A/B 一起訓練更好",
+     "cause": "positive transfer",
+     "test": "同預算與多 seed",
+     "act": "保留共享訓練"
+    },
+    {
+     "id": "10-05",
+     "obs": "簡單任務主導總 Loss",
+     "cause": "尺度或 token 數失衡",
+     "test": "分任務梯度與 loss",
+     "act": "loss normalization"
+    },
+    {
+     "id": "10-06",
+     "obs": "模型忽略罕見任務",
+     "cause": "取樣不均",
+     "test": "逐任務樣本數及分數",
+     "act": "調整 sampling"
+    },
+    {
+     "id": "10-07",
+     "obs": "不同任務梯度方向相反",
+     "cause": "gradient conflict",
+     "test": "逐任務 gradient cosine",
+     "act": "測試 PCGrad 或權重調整"
+    },
+    {
+     "id": "10-08",
+     "obs": "新任務一直無法學會",
+     "cause": "舊結構限制或訓練錯誤",
+     "test": "單任務對照、可訓練參數檢查",
+     "act": "漸進解凍"
+    },
+    {
+     "id": "10-09",
+     "obs": "凍結舊層後新任務無進步",
+     "cause": "可訓練容量不足",
+     "test": "解凍與新增模組對照",
+     "act": "漸進解凍或增加模組"
+    },
+    {
+     "id": "10-10",
+     "obs": "解凍後舊能力迅速下降",
+     "cause": "能力覆寫",
+     "test": "舊任務 Gate、權重變化",
+     "act": "分層 LR、教師蒸餾"
+    },
+    {
+     "id": "10-11",
+     "obs": "新增 Expert 後舊能力保留",
+     "cause": "可能適合模組化",
+     "test": "路由與負載、同預算對照",
+     "act": "測試專家分工"
+    },
+    {
+     "id": "10-12",
+     "obs": "同輸入在不同任務答案混亂",
+     "cause": "任務識別不明",
+     "test": "任務標籤與輸入格式",
+     "act": "Task token 或條件化"
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "title": "Growth 模型擴張",
+   "rules": [
+    {
+     "id": "11-01",
+     "obs": "擴張後立即 Loss 暴增",
+     "cause": "映射破壞函數或尺度",
+     "test": "擴張前後 logits、配置檢查",
+     "act": "回滾與修正映射"
+    },
+    {
+     "id": "11-02",
+     "obs": "擴張後初始輸出相同",
+     "cause": "可能保留初始函數",
+     "test": "多輸入 logits、mask、位置測試",
+     "act": "驗證後進入訓練"
+    },
+    {
+     "id": "11-03",
+     "obs": "新增參數始終不變",
+     "cause": "無梯度或 optimizer 遺漏",
+     "test": "grad、參數群組、更新差分",
+     "act": "修正初始化與 optimizer"
+    },
+    {
+     "id": "11-04",
+     "obs": "新舊神經元始終相同",
+     "cause": "對稱性未解除",
+     "test": "逐步比較梯度與權重",
+     "act": "非對稱初始化"
+    },
+    {
+     "id": "11-05",
+     "obs": "速度下降但能力不變",
+     "cause": "新容量未有效利用",
+     "test": "同算力基準、消融",
+     "act": "縮減或調整訓練"
+    },
+    {
+     "id": "11-06",
+     "obs": "增加深度後不穩",
+     "cause": "訊號尺度失衡",
+     "test": "殘差及梯度範數",
+     "act": "residual scaling、warmup"
+    },
+    {
+     "id": "11-07",
+     "obs": "增加寬度後能力消失",
+     "cause": "normalization 或權重映射錯誤",
+     "test": "矩陣形狀、logits 等效",
+     "act": "修正權重轉換"
+    },
+    {
+     "id": "11-08",
+     "obs": "新層快速學習且舊能力保留",
+     "cause": "遷移可能成功",
+     "test": "獨立泛化與成本評估",
+     "act": "接受候選但持續監控"
+    },
+    {
+     "id": "11-09",
+     "obs": "新層快速學習但舊能力下降",
+     "cause": "新舊能力衝突",
+     "test": "舊任務回歸測試",
+     "act": "分層 LR、replay"
+    },
+    {
+     "id": "11-10",
+     "obs": "不如同尺寸從零訓練",
+     "cause": "成長算子或訓練配置不佳",
+     "test": "同成本及同終尺寸比較",
+     "act": "改用其他成長方法"
+    },
+    {
+     "id": "11-11",
+     "obs": "多次擴張後出現冗餘",
+     "cause": "複製結構未分化",
+     "test": "相關性與聯合消融",
+     "act": "測試剪枝"
+    },
+    {
+     "id": "11-12",
+     "obs": "擴張成本高於從零訓練",
+     "cause": "成長策略不經濟",
+     "test": "計入所有階段、診斷 FLOPs",
+     "act": "停止或調整成長策略"
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "title": "Pruning 模型剪枝",
+   "rules": [
+    {
+     "id": "12-01",
+     "obs": "剪枝後能力不變",
+     "cause": "可能冗餘",
+     "test": "跨任務及長尾 Gate",
+     "act": "進一步驗證"
+    },
+    {
+     "id": "12-02",
+     "obs": "剪枝後能力小幅下降",
+     "cause": "可能可恢復",
+     "test": "恢復訓練曲線",
+     "act": "限預算 recovery training"
+    },
+    {
+     "id": "12-03",
+     "obs": "剪枝後能力大幅下降",
+     "cause": "移除重要結構",
+     "test": "逐組消融、回歸測試",
+     "act": "回滾"
+    },
+    {
+     "id": "12-04",
+     "obs": "部分能力正常、部分消失",
+     "cause": "專門功能受損",
+     "test": "逐任務 Gate",
+     "act": "保護關鍵結構"
+    },
+    {
+     "id": "12-05",
+     "obs": "剪枝後 Loss 上升但 Accuracy 不變",
+     "cause": "信心或分布改變",
+     "test": "logits、校準及長尾",
+     "act": "依目標判定是否接受"
+    },
+    {
+     "id": "12-06",
+     "obs": "單獨剪除正常、同時失敗",
+     "cause": "結構互補",
+     "test": "聯合消融",
+     "act": "減少剪枝比例"
+    },
+    {
+     "id": "12-07",
+     "obs": "剪枝後能力反而提升",
+     "cause": "正則化或抽樣波動",
+     "test": "獨立驗證、多 seed",
+     "act": "確認後接受"
+    },
+    {
+     "id": "12-08",
+     "obs": "VRAM 沒下降",
+     "cause": "矩陣形狀或記憶體主因未變",
+     "test": "實測權重、activation 與 allocator",
+     "act": "結構化剪枝或其他節省策略"
+    },
+    {
+     "id": "12-09",
+     "obs": "推論沒加速",
+     "cause": "kernel 或硬體不匹配",
+     "test": "固定負載 profiling",
+     "act": "調整結構或推論引擎"
+    },
+    {
+     "id": "12-10",
+     "obs": "恢復訓練長期無效",
+     "cause": "容量或關鍵功能不足",
+     "test": "教師差距、減少剪枝對照",
+     "act": "回滾或降低剪枝量"
+    },
+    {
+     "id": "12-11",
+     "obs": "蒸餾能恢復能力",
+     "cause": "教師可能有效",
+     "test": "與僅真實標籤對照",
+     "act": "保留教師模型"
+    },
+    {
+     "id": "12-12",
+     "obs": "同參數量不同剪枝模型差距大",
+     "cause": "形狀效率不同",
+     "test": "同預算與多 seed",
+     "act": "搜尋深寬配置"
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "title": "Hyperparameter 超參數",
+   "rules": [
+    {
+     "id": "13-01",
+     "obs": "LR 太小且進步緩慢",
+     "cause": "更新幅度不足",
+     "test": "LR sweep、更新比例",
+     "act": "在穩定範圍增加 LR"
+    },
+    {
+     "id": "13-02",
+     "obs": "LR 太大且 Loss 震盪",
+     "cause": "更新過大",
+     "test": "降低 LR 的對照",
+     "act": "降低 LR"
+    },
+    {
+     "id": "13-03",
+     "obs": "初期容易發散",
+     "cause": "初始更新過大或數值問題",
+     "test": "梯度範數、warmup 對照",
+     "act": "warmup、修正初始化"
+    },
+    {
+     "id": "13-04",
+     "obs": "後期 Loss 停滯",
+     "cause": "LR schedule 或容量",
+     "test": "schedule 對照",
+     "act": "測試不同 decay"
+    },
+    {
+     "id": "13-05",
+     "obs": "Batch 小且梯度不穩",
+     "cause": "梯度估計噪音",
+     "test": "相同 token 預算對照",
+     "act": "增加有效 batch"
+    },
+    {
+     "id": "13-06",
+     "obs": "Batch 增大後泛化變差",
+     "cause": "最佳化動態改變",
+     "test": "匹配步數與 token 對照",
+     "act": "重新調 LR、步數"
+    },
+    {
+     "id": "13-07",
+     "obs": "Weight decay 太大且欠擬合",
+     "cause": "過度限制",
+     "test": "decay sweep",
+     "act": "降低 weight decay"
+    },
+    {
+     "id": "13-08",
+     "obs": "Weight decay 小且過擬合",
+     "cause": "正則化可能不足",
+     "test": "驗證曲線與 decay sweep",
+     "act": "測試提高 weight decay"
+    },
+    {
+     "id": "13-09",
+     "obs": "Dropout 增加後不收斂",
+     "cause": "正則化過強",
+     "test": "dropout 對照",
+     "act": "降低 dropout"
+    },
+    {
+     "id": "13-10",
+     "obs": "更換 optimizer 後變差",
+     "cause": "配置不再適用",
+     "test": "重新調參公平對照",
+     "act": "搜尋合適配置"
+    },
+    {
+     "id": "13-11",
+     "obs": "梯度累積結果異常",
+     "cause": "loss scaling、更新頻率錯誤",
+     "test": "與等效大 batch 對照",
+     "act": "檢查 accumulation"
+    },
+    {
+     "id": "13-12",
+     "obs": "同 LR 對不同層效果差",
+     "cause": "層間尺度與需求不同",
+     "test": "相對更新比例",
+     "act": "測試 layer-wise LR"
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "title": "Numerical / Hardware 數值與硬體",
+   "rules": [
+    {
+     "id": "14-01",
+     "obs": "FP16 出現 NaN",
+     "cause": "溢位或非法運算",
+     "test": "首個非有限張量、FP32 對照",
+     "act": "BF16 或正確 loss scaling，修正運算"
+    },
+    {
+     "id": "14-02",
+     "obs": "FP16 梯度大量為零",
+     "cause": "下溢",
+     "test": "比較 FP32 梯度",
+     "act": "GradScaler 或 BF16"
+    },
+    {
+     "id": "14-03",
+     "obs": "BF16 與 FP32 結果差異大",
+     "cause": "精度敏感",
+     "test": "逐算子精度對照",
+     "act": "局部 FP32 計算"
+    },
+    {
+     "id": "14-04",
+     "obs": "量化後特定任務失敗",
+     "cause": "敏感層精度不足",
+     "test": "逐層量化消融",
+     "act": "混合精度量化"
+    },
+    {
+     "id": "14-05",
+     "obs": "GPU VRAM 不足",
+     "cause": "activation、optimizer 或參數過大",
+     "test": "記憶體分解",
+     "act": "checkpointing、microbatch 或分片"
+    },
+    {
+     "id": "14-06",
+     "obs": "GPU 使用率長期偏低",
+     "cause": "資料供應、同步瓶頸",
+     "test": "Profiler timeline",
+     "act": "改善 DataLoader 或通訊"
+    },
+    {
+     "id": "14-07",
+     "obs": "增加 GPU 卻更慢",
+     "cause": "跨卡通訊成本",
+     "test": "單卡與多卡等負載對照",
+     "act": "調整平行策略"
+    },
+    {
+     "id": "14-08",
+     "obs": "CPU 高、GPU 低",
+     "cause": "CPU 處理瓶頸",
+     "test": "資料管線 profiling",
+     "act": "預處理、prefetch"
+    },
+    {
+     "id": "14-09",
+     "obs": "速度週期性降低",
+     "cause": "評估、存檔或 I/O",
+     "test": "事件時間軸",
+     "act": "調整排程與 I/O"
+    },
+    {
+     "id": "14-10",
+     "obs": "序列變長後 VRAM 暴增",
+     "cause": "attention 或 activation 成本",
+     "test": "記憶體 profiling",
+     "act": "FlashAttention、checkpointing"
+    },
+    {
+     "id": "14-11",
+     "obs": "大量 optimizer step 被跳過",
+     "cause": "混合精度溢位",
+     "test": "loss scale、overflow 記錄",
+     "act": "修正數值原因"
+    },
+    {
+     "id": "14-12",
+     "obs": "載入 checkpoint 後 Loss 跳升",
+     "cause": "optimizer、scheduler 或資料狀態遺失",
+     "test": "resume 等效測試",
+     "act": "保存完整狀態"
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "title": "Mathematical Models 數學與演算法模型",
+   "rules": [
+    {
+     "id": "15-01",
+     "obs": "Token Accuracy 高但整題錯誤",
+     "cause": "局部指標掩蓋整體",
+     "test": "Exact Match、逐題驗證",
+     "act": "提高整題指標權重"
+    },
+    {
+     "id": "15-02",
+     "obs": "低位正確、高位錯誤",
+     "cause": "可能進位或長距依賴",
+     "test": "逐位元和進位分組",
+     "act": "針對性資料與架構對照"
+    },
+    {
+     "id": "15-03",
+     "obs": "高位正確、低位錯誤",
+     "cause": "生成順序或局部運算",
+     "test": "不同輸出順序對照",
+     "act": "分析 token 順序"
+    },
+    {
+     "id": "15-04",
+     "obs": "不進位正常、進位失敗",
+     "cause": "carry 未泛化",
+     "test": "控制 carry 長度的測驗",
+     "act": "進位專用課程"
+    },
+    {
+     "id": "15-05",
+     "obs": "不借位正常、借位失敗",
+     "cause": "borrow 未泛化",
+     "test": "控制 borrow 長度測驗",
+     "act": "借位專用課程"
+    },
+    {
+     "id": "15-06",
+     "obs": "小數乘法正常、大數失敗",
+     "cause": "長度泛化或容量",
+     "test": "按位元長度分組",
+     "act": "課程學習與長度外推"
+    },
+    {
+     "id": "15-07",
+     "obs": "乘法正常、除法失敗",
+     "cause": "逆向任務未學會",
+     "test": "獨立除法測驗",
+     "act": "分開訓練"
+    },
+    {
+     "id": "15-08",
+     "obs": "乘除法正常、因數分解失敗",
+     "cause": "計算難度不同",
+     "test": "分解規模曲線、演算法基線",
+     "act": "重新評估方法，不盲目擴張"
+    },
+    {
+     "id": "15-09",
+     "obs": "輸出因數但乘積不等於原數",
+     "cause": "算術一致性不足",
+     "test": "確定性乘積驗證",
+     "act": "加入驗證器與錯誤回饋"
+    },
+    {
+     "id": "15-10",
+     "obs": "能分解合數但無法判斷質數",
+     "cause": "質數判定是獨立能力",
+     "test": "獨立質數與合數測驗",
+     "act": "另設質數判定任務"
+    },
+    {
+     "id": "15-11",
+     "obs": "輸出數字長度錯誤",
+     "cause": "EOS、格式或長度預測問題",
+     "test": "解析與終止測試",
+     "act": "修正格式與生成策略"
+    },
+    {
+     "id": "15-12",
+     "obs": "A×B 正常、B×A 失敗",
+     "cause": "交換律未泛化",
+     "test": "交換對照",
+     "act": "對稱性測驗與訓練"
+    },
+    {
+     "id": "15-13",
+     "obs": "第一個錯誤位元後持續出錯",
+     "cause": "自回歸誤差累積",
+     "test": "Teacher forcing 與自由生成比較",
+     "act": "改進生成與訓練策略"
+    },
+    {
+     "id": "15-14",
+     "obs": "換二進位與十六進位格式後失敗",
+     "cause": "依賴編碼或未訓練新格式",
+     "test": "各表示法控制實驗",
+     "act": "明確格式或多表示訓練"
+    },
+    {
+     "id": "15-15",
+     "obs": "低位元 Gate 通過、高位元失敗",
+     "cause": "長度或演算法複雜度瓶頸",
+     "test": "分離容量、長度及算法對照",
+     "act": "依證據選擇處置"
+    },
+    {
+     "id": "15-16",
+     "obs": "同題重複推論結果不一致",
+     "cause": "取樣或非確定性",
+     "test": "greedy、固定環境重跑",
+     "act": "關閉取樣並檢查數值差異"
+    },
+    {
+     "id": "15-17",
+     "obs": "固定三題 Gate 全對、大量隨機題失敗",
+     "cause": "Gate 樣本不足",
+     "test": "獨立、動態及分層測驗",
+     "act": "擴大樣本，保留封存測試"
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "01-01",
+   "obs": "Training Loss 高、Validation Loss 高",
+   "cause": "欠擬合、訓練不足或最佳化問題",
+   "test": "單批次過擬合、LR sweep、容量對照",
+   "act": "先排查訓練，再考慮擴張",
+   "group": "01",
+   "group_title": "Loss 損失函數"
+  },
+  {
+   "id": "01-02",
+   "obs": "Training Loss 低、Validation Loss 高",
+   "cause": "過擬合或分布差異",
+   "test": "同分布驗證、資料交集、學習曲線",
+   "act": "增加資料多樣性、正則化或早停",
+   "group": "01",
+   "group_title": "Loss 損失函數"
+  },
+  {
+   "id": "01-03",
+   "obs": "Loss 從開始就不下降",
+   "cause": "梯度中斷、標註或程式錯誤",
+   "test": "單批次過擬合、檢查目標與梯度",
+   "act": "修正流程，再調 LR",
+   "group": "01",
+   "group_title": "Loss 損失函數"
+  },
+  {
+   "id": "01-04",
+   "obs": "Loss 不斷震盪",
+   "cause": "LR 過大、梯度噪音",
+   "test": "LR sweep、平滑曲線、梯度範數",
+   "act": "降低 LR、測試有效 batch",
+   "group": "01",
+   "group_title": "Loss 損失函數"
+  },
+  {
+   "id": "01-05",
+   "obs": "Loss 突然暴增",
+   "cause": "異常 batch、數值或梯度爆炸",
+   "test": "定位 batch、檢查前後 checkpoint",
+   "act": "跳過非法更新、修正原因",
+   "group": "01",
+   "group_title": "Loss 損失函數"
+  },
+  {
+   "id": "01-06",
+   "obs": "Loss 出現 NaN 或 Inf",
+   "cause": "溢位、非法運算",
+   "test": "定位首個非有限張量",
+   "act": "停止更新、回滾、修正精度或運算",
+   "group": "01",
+   "group_title": "Loss 損失函數"
+  },
+  {
+   "id": "01-07",
+   "obs": "Loss 長期停滯",
+   "cause": "最佳化瓶頸、容量不足",
+   "test": "LR sweep、更新比例、容量 probe",
+   "act": "先調訓練，再做容量實驗",
+   "group": "01",
+   "group_title": "Loss 損失函數"
+  },
+  {
+   "id": "01-08",
+   "obs": "Loss 下降但 Accuracy 不變",
+   "cause": "指標不一致、信心改變",
+   "test": "查看 logits、錯誤類型、評估程式",
+   "act": "檢查訓練目標與解碼",
+   "group": "01",
+   "group_title": "Loss 損失函數"
+  },
+  {
+   "id": "01-09",
+   "obs": "Loss 下降但實際能力變差",
+   "cause": "捷徑、任務權重失衡",
+   "test": "逐任務獨立測試",
+   "act": "修改資料、目標或權重",
+   "group": "01",
+   "group_title": "Loss 損失函數"
+  },
+  {
+   "id": "01-10",
+   "obs": "Validation Loss 低於 Training Loss",
+   "cause": "Dropout、資料難度不同、洩漏",
+   "test": "統一 eval 模式與樣本難度",
+   "act": "排查洩漏與評估差異",
+   "group": "01",
+   "group_title": "Loss 損失函數"
+  },
+  {
+   "id": "01-11",
+   "obs": "每次訓練結果差異大",
+   "cause": "初始化敏感、抽樣或非確定性",
+   "test": "多 seed、固定資料與環境",
+   "act": "報告分布、改善穩定性",
+   "group": "01",
+   "group_title": "Loss 損失函數"
+  },
+  {
+   "id": "01-12",
+   "obs": "Loss 接近零但答案仍錯",
+   "cause": "平均指標掩蓋局部錯誤",
+   "test": "Exact Match、逐題與自由生成測試",
+   "act": "加入整題驗證",
+   "group": "01",
+   "group_title": "Loss 損失函數"
+  },
+  {
+   "id": "02-01",
+   "obs": "所有層梯度接近零",
+   "cause": "梯度消失、計算圖中斷或已收斂",
+   "test": "檢查 loss、grad、更新幅度",
+   "act": "修正反傳或確認已達標",
+   "group": "02",
+   "group_title": "Gradient 梯度"
+  },
+  {
+   "id": "02-02",
+   "obs": "前面幾層梯度很小",
+   "cause": "訊號衰減或尺度差異",
+   "test": "逐層相對梯度、殘差路徑",
+   "act": "檢查 normalization 與初始化",
+   "group": "02",
+   "group_title": "Gradient 梯度"
+  },
+  {
+   "id": "02-03",
+   "obs": "梯度突然極大",
+   "cause": "梯度爆炸或異常資料",
+   "test": "裁切前範數、異常 batch",
+   "act": "修正原因、clipping、降低 LR",
+   "group": "02",
+   "group_title": "Gradient 梯度"
+  },
+  {
+   "id": "02-04",
+   "obs": "某層梯度始終為零",
+   "cause": "凍結、未參與計算",
+   "test": "requires_grad、hook、計算圖",
+   "act": "修正參數連接或凍結策略",
+   "group": "02",
+   "group_title": "Gradient 梯度"
+  },
+  {
+   "id": "02-05",
+   "obs": "新增 Block 梯度長期為零",
+   "cause": "初始化阻斷學習",
+   "test": "分支輸出投影與梯度追蹤",
+   "act": "修正初始化；區分暫時零梯度",
+   "group": "02",
+   "group_title": "Gradient 梯度"
+  },
+  {
+   "id": "02-06",
+   "obs": "更新方向差異很大",
+   "cause": "batch 噪音或任務衝突",
+   "test": "梯度 cosine、不同 batch",
+   "act": "測試 batch 與任務取樣",
+   "group": "02",
+   "group_title": "Gradient 梯度"
+  },
+  {
+   "id": "02-07",
+   "obs": "梯度正常但權重未變",
+   "cause": "optimizer 漏參數、精度不足",
+   "test": "比較 step 前後權重",
+   "act": "修正 optimizer 或精度",
+   "group": "02",
+   "group_title": "Gradient 梯度"
+  },
+  {
+   "id": "02-08",
+   "obs": "梯度長期被裁切",
+   "cause": "門檻、LR、尺度不適當",
+   "test": "裁切率、裁切前範數",
+   "act": "重新校準 clipping 與 LR",
+   "group": "02",
+   "group_title": "Gradient 梯度"
+  },
+  {
+   "id": "02-09",
+   "obs": "不同任務梯度方向相反",
+   "cause": "多任務衝突",
+   "test": "逐任務梯度 cosine",
+   "act": "調權重、測試 PCGrad",
+   "group": "02",
+   "group_title": "Gradient 梯度"
+  },
+  {
+   "id": "02-10",
+   "obs": "新層梯度遠高於舊層",
+   "cause": "新舊結構尚未適應",
+   "test": "相對梯度及更新比例",
+   "act": "分層 LR、warmup",
+   "group": "02",
+   "group_title": "Gradient 梯度"
+  },
+  {
+   "id": "03-01",
+   "obs": "權重長期完全不變",
+   "cause": "凍結、optimizer 未更新",
+   "test": "參數群組及更新差分",
+   "act": "修正更新流程",
+   "group": "03",
+   "group_title": "Weight 權重"
+  },
+  {
+   "id": "03-02",
+   "obs": "權重數值持續增大",
+   "cause": "尺度漂移、最佳化不穩",
+   "test": "權重範數與 loss",
+   "act": "檢查 normalization、weight decay",
+   "group": "03",
+   "group_title": "Weight 權重"
+  },
+  {
+   "id": "03-03",
+   "obs": "大量權重接近零",
+   "cause": "可能存在稀疏性",
+   "test": "activation-aware 分數、消融",
+   "act": "先測重要性再剪枝",
+   "group": "03",
+   "group_title": "Weight 權重"
+  },
+  {
+   "id": "03-04",
+   "obs": "多組權重高度相似",
+   "cause": "冗餘或對稱",
+   "test": "輸出相關性、聯合消融",
+   "act": "測試剪枝或打破對稱",
+   "group": "03",
+   "group_title": "Weight 權重"
+  },
+  {
+   "id": "03-05",
+   "obs": "新增神經元始終相同",
+   "cause": "對稱未打破",
+   "test": "比較梯度與權重差分",
+   "act": "採用非對稱初始化",
+   "group": "03",
+   "group_title": "Weight 權重"
+  },
+  {
+   "id": "03-06",
+   "obs": "某層權重範數異常",
+   "cause": "層間尺度失衡",
+   "test": "相對尺度與 activation",
+   "act": "檢查初始化及正規化",
+   "group": "03",
+   "group_title": "Weight 權重"
+  },
+  {
+   "id": "03-07",
+   "obs": "權重變化大但 Loss 不降",
+   "cause": "更新方向不佳",
+   "test": "LR sweep、optimizer 對照",
+   "act": "調整 LR 或最佳化器",
+   "group": "03",
+   "group_title": "Weight 權重"
+  },
+  {
+   "id": "03-08",
+   "obs": "權重變化小但能力進步",
+   "cause": "正常精細調整",
+   "test": "驗證曲線、更新比例",
+   "act": "維持策略，不必強制增加 LR",
+   "group": "03",
+   "group_title": "Weight 權重"
+  },
+  {
+   "id": "03-09",
+   "obs": "剪除小權重後能力驟降",
+   "cause": "大小不能代表功能",
+   "test": "比較 Taylor、activation、消融",
+   "act": "回滾並改用重要性評估",
+   "group": "03",
+   "group_title": "Weight 權重"
+  },
+  {
+   "id": "03-10",
+   "obs": "擴張後舊權重快速改變",
+   "cause": "原能力可能被覆寫",
+   "test": "舊任務 Gate、權重差分",
+   "act": "分層 LR、replay 或蒸餾",
+   "group": "03",
+   "group_title": "Weight 權重"
+  },
+  {
+   "id": "04-01",
+   "obs": "大量 ReLU 神經元永遠輸出零",
+   "cause": "Dead neuron 或資料分布",
+   "test": "跨資料激活率、梯度",
+   "act": "調整初始化或激活函數",
+   "group": "04",
+   "group_title": "Activation 激活值"
+  },
+  {
+   "id": "04-02",
+   "obs": "Activation 過大",
+   "cause": "訊號放大、數值不穩",
+   "test": "分位數、殘差分支尺度",
+   "act": "檢查 RMSNorm、LayerNorm",
+   "group": "04",
+   "group_title": "Activation 激活值"
+  },
+  {
+   "id": "04-03",
+   "obs": "Activation 長期接近零",
+   "cause": "訊號衰減",
+   "test": "逐層尺度與梯度",
+   "act": "檢查初始化、殘差路徑",
+   "group": "04",
+   "group_title": "Activation 激活值"
+  },
+  {
+   "id": "04-04",
+   "obs": "不同輸入產生近似 Activation",
+   "cause": "表徵坍縮或任務不敏感",
+   "test": "有效秩、輸入對照",
+   "act": "檢查目標與資料",
+   "group": "04",
+   "group_title": "Activation 激活值"
+  },
+  {
+   "id": "04-05",
+   "obs": "部分 FFN 通道幾乎不活動",
+   "cause": "可能冗餘或罕見功能",
+   "test": "長尾與跨任務消融",
+   "act": "驗證後才剪枝",
+   "group": "04",
+   "group_title": "Activation 激活值"
+  },
+  {
+   "id": "04-06",
+   "obs": "多組 FFN 通道高度相關",
+   "cause": "可能功能重疊",
+   "test": "相關性、SVD、聯合消融",
+   "act": "測試結構化剪枝",
+   "group": "04",
+   "group_title": "Activation 激活值"
+  },
+  {
+   "id": "04-07",
+   "obs": "少數通道數值遠高於其他通道",
+   "cause": "activation outlier",
+   "test": "分位數、量化敏感性",
+   "act": "保護敏感通道或調精度",
+   "group": "04",
+   "group_title": "Activation 激活值"
+  },
+  {
+   "id": "04-08",
+   "obs": "訓練與推論 Activation 不同",
+   "cause": "模式差異或實作錯誤",
+   "test": "固定輸入比較 train/eval",
+   "act": "檢查 dropout 等模式差異",
+   "group": "04",
+   "group_title": "Activation 激活值"
+  },
+  {
+   "id": "04-09",
+   "obs": "新舊 Block 輸出尺度差異大",
+   "cause": "擴張後尺度失衡",
+   "test": "殘差分支尺度與 logits",
+   "act": "校準並漸進訓練",
+   "group": "04",
+   "group_title": "Activation 激活值"
+  },
+  {
+   "id": "04-10",
+   "obs": "隱藏表徵有效秩下降",
+   "cause": "表徵利用不足或正常壓縮",
+   "test": "固定樣本有效秩、任務能力",
+   "act": "先確認能力損失再調整",
+   "group": "04",
+   "group_title": "Activation 激活值"
+  },
+  {
+   "id": "05-01",
+   "obs": "Attention 幾乎均勻",
+   "cause": "可能未辨識相關資訊",
+   "test": "與基準 entropy、任務消融比較",
+   "act": "檢查 Q/K、位置編碼與 mask",
+   "group": "05",
+   "group_title": "Attention 注意力"
+  },
+  {
+   "id": "05-02",
+   "obs": "Attention 集中於單一 token",
+   "cause": "特殊 token 或注意力集中",
+   "test": "查看 attention map、消融",
+   "act": "先確認是否真的影響能力",
+   "group": "05",
+   "group_title": "Attention 注意力"
+  },
+  {
+   "id": "05-03",
+   "obs": "多 Head 行為相似",
+   "cause": "可能冗餘",
+   "test": "相關性及聯合消融",
+   "act": "測試 head pruning",
+   "group": "05",
+   "group_title": "Attention 注意力"
+  },
+  {
+   "id": "05-04",
+   "obs": "移除某 Head 後能力不變",
+   "cause": "可能非必要",
+   "test": "跨任務及長尾 Gate",
+   "act": "列入剪枝候選",
+   "group": "05",
+   "group_title": "Attention 注意力"
+  },
+  {
+   "id": "05-05",
+   "obs": "移除某 Head 後特定任務失敗",
+   "cause": "可能有專門功能",
+   "test": "重複消融、逐任務測試",
+   "act": "保護該 Head",
+   "group": "05",
+   "group_title": "Attention 注意力"
+  },
+  {
+   "id": "05-06",
+   "obs": "短序列正常、長序列失敗",
+   "cause": "位置編碼或長度泛化",
+   "test": "長度曲線、mask 與 RoPE 測試",
+   "act": "調整長序列訓練或位置策略",
+   "group": "05",
+   "group_title": "Attention 注意力"
+  },
+  {
+   "id": "05-07",
+   "obs": "無法建立遠距 token 關係",
+   "cause": "資訊路徑或資料不足",
+   "test": "控制距離的合成測驗",
+   "act": "比較位置及 attention 架構",
+   "group": "05",
+   "group_title": "Attention 注意力"
+  },
+  {
+   "id": "05-08",
+   "obs": "增加 Head 數量但無提升",
+   "cause": "維度變小、冗餘",
+   "test": "固定參數量對照 head dimension",
+   "act": "重新配置 Head",
+   "group": "05",
+   "group_title": "Attention 注意力"
+  },
+  {
+   "id": "05-09",
+   "obs": "Attention logits 過大",
+   "cause": "Q/K 尺度失衡",
+   "test": "logit 分布、softmax entropy",
+   "act": "檢查 scaling 與 QK normalization",
+   "group": "05",
+   "group_title": "Attention 注意力"
+  },
+  {
+   "id": "05-10",
+   "obs": "修改 mask 後能力異常",
+   "cause": "可見性錯誤",
+   "test": "小張量 mask 測試、因果性測試",
+   "act": "修正 causal mask",
+   "group": "05",
+   "group_title": "Attention 注意力"
+  },
+  {
+   "id": "06-01",
+   "obs": "簡單任務正常、複雜任務失敗",
+   "cause": "深度、資料或演算法瓶頸",
+   "test": "固定算力深度及資料對照",
+   "act": "有證據才增加 Block",
+   "group": "06",
+   "group_title": "Architecture 模型形狀"
+  },
+  {
+   "id": "06-02",
+   "obs": "多種特徵難以同時表示",
+   "cause": "表徵容量可能不足",
+   "test": "寬度 probe、有效秩、控制實驗",
+   "act": "測試 hidden dimension 擴張",
+   "group": "06",
+   "group_title": "Architecture 模型形狀"
+  },
+  {
+   "id": "06-03",
+   "obs": "增加深度後能力提升",
+   "cause": "可能深度瓶頸",
+   "test": "多 seed、等預算對照",
+   "act": "優先深度擴張",
+   "group": "06",
+   "group_title": "Architecture 模型形狀"
+  },
+  {
+   "id": "06-04",
+   "obs": "增加寬度後能力提升",
+   "cause": "可能寬度瓶頸",
+   "test": "控制參數與 FLOPs",
+   "act": "優先寬度擴張",
+   "group": "06",
+   "group_title": "Architecture 模型形狀"
+  },
+  {
+   "id": "06-05",
+   "obs": "增加 FFN 後能力提升",
+   "cause": "可能非線性容量瓶頸",
+   "test": "固定其他形狀對照",
+   "act": "擴張 FFN",
+   "group": "06",
+   "group_title": "Architecture 模型形狀"
+  },
+  {
+   "id": "06-06",
+   "obs": "增加 Head 後能力提升",
+   "cause": "注意力配置可能有益",
+   "test": "控制 head dimension 與參數",
+   "act": "調整 Head 配置",
+   "group": "06",
+   "group_title": "Architecture 模型形狀"
+  },
+  {
+   "id": "06-07",
+   "obs": "增加所有參數後能力不變",
+   "cause": "架構、資料或目標問題",
+   "test": "與同尺寸從零訓練對照",
+   "act": "停止盲目擴張",
+   "group": "06",
+   "group_title": "Architecture 模型形狀"
+  },
+  {
+   "id": "06-08",
+   "obs": "大模型更難收斂",
+   "cause": "最佳化條件改變",
+   "test": "LR、初始化、更新比例",
+   "act": "重新調整訓練配置",
+   "group": "06",
+   "group_title": "Architecture 模型形狀"
+  },
+  {
+   "id": "06-09",
+   "obs": "後半部 Block 大量冗餘",
+   "cause": "深度可能過大",
+   "test": "逐層及聯合消融",
+   "act": "測試深度剪枝",
+   "group": "06",
+   "group_title": "Architecture 模型形狀"
+  },
+  {
+   "id": "06-10",
+   "obs": "FFN 通道可大量移除",
+   "cause": "寬度可能過大",
+   "test": "跨任務消融及恢復訓練",
+   "act": "測試 FFN 剪枝",
+   "group": "06",
+   "group_title": "Architecture 模型形狀"
+  },
+  {
+   "id": "06-11",
+   "obs": "容量增加但泛化下降",
+   "cause": "過擬合或配置不適當",
+   "test": "學習曲線、同算力對照",
+   "act": "調整資料與正則化",
+   "group": "06",
+   "group_title": "Architecture 模型形狀"
+  },
+  {
+   "id": "06-12",
+   "obs": "同參數量改形狀後能力提升",
+   "cause": "配置效率可能不同",
+   "test": "多 seed、同預算對照",
+   "act": "架構搜尋",
+   "group": "06",
+   "group_title": "Architecture 模型形狀"
+  },
+  {
+   "id": "07-01",
+   "obs": "增加 Loop 後準確率提升",
+   "cause": "額外運算可能有益",
+   "test": "loop sweep、相同資料",
+   "act": "測試更高運算預算",
+   "group": "07",
+   "group_title": "Looped Transformer 循環"
+  },
+  {
+   "id": "07-02",
+   "obs": "增加 Loop 後能力下降",
+   "cause": "過度運算或狀態失穩",
+   "test": "逐 loop 能力與狀態",
+   "act": "減少 loop 或測試停止機制",
+   "group": "07",
+   "group_title": "Looped Transformer 循環"
+  },
+  {
+   "id": "07-03",
+   "obs": "每次 Loop 輸出近似相同",
+   "cause": "已收斂或運算停滯",
+   "test": "狀態差分、逐 loop loss",
+   "act": "依能力判斷是否調整狀態更新",
+   "group": "07",
+   "group_title": "Looped Transformer 循環"
+  },
+  {
+   "id": "07-04",
+   "obs": "每次 Loop 輸出劇烈變化",
+   "cause": "循環不穩定",
+   "test": "狀態範數與變化率",
+   "act": "測試 residual scaling、normalization",
+   "group": "07",
+   "group_title": "Looped Transformer 循環"
+  },
+  {
+   "id": "07-05",
+   "obs": "後續 Loop 梯度接近零",
+   "cause": "循環梯度衰減",
+   "test": "逐 loop 梯度與反傳圖",
+   "act": "檢查梯度路徑",
+   "group": "07",
+   "group_title": "Looped Transformer 循環"
+  },
+  {
+   "id": "07-06",
+   "obs": "訓練 Loop 正常、推論增加後失敗",
+   "cause": "循環次數分布外泛化",
+   "test": "不同 loop 長度驗證",
+   "act": "混合 loop 次數訓練",
+   "group": "07",
+   "group_title": "Looped Transformer 循環"
+  },
+  {
+   "id": "07-07",
+   "obs": "簡單任務消耗過多 Loop",
+   "cause": "固定運算預算不合理",
+   "test": "成本與難度曲線",
+   "act": "自適應運算或提前停止",
+   "group": "07",
+   "group_title": "Looped Transformer 循環"
+  },
+  {
+   "id": "07-08",
+   "obs": "複雜任務 Loop 不足",
+   "cause": "計算深度可能受限",
+   "test": "loop 與資料難度對照",
+   "act": "動態運算預算",
+   "group": "07",
+   "group_title": "Looped Transformer 循環"
+  },
+  {
+   "id": "07-09",
+   "obs": "不同 Loop 重複相同錯誤",
+   "cause": "未學會迭代修正",
+   "test": "中間狀態、輔助目標測試",
+   "act": "測試中間監督",
+   "group": "07",
+   "group_title": "Looped Transformer 循環"
+  },
+  {
+   "id": "07-10",
+   "obs": "共享權重後能力下降",
+   "cause": "階段可能需不同功能",
+   "test": "部分共享與獨立 block 對照",
+   "act": "部分權重共享",
+   "group": "07",
+   "group_title": "Looped Transformer 循環"
+  },
+  {
+   "id": "08-01",
+   "obs": "訓練集全對、測驗集大量錯",
+   "cause": "記憶或分布差異",
+   "test": "獨立測驗、資料交集",
+   "act": "重建資料分割",
+   "group": "08",
+   "group_title": "Dataset 訓練資料"
+  },
+  {
+   "id": "08-02",
+   "obs": "增加資料後能力無改善",
+   "cause": "重複、資訊不足或訓練不足",
+   "test": "去重統計、等步數與等 token 對照",
+   "act": "增加多樣性",
+   "group": "08",
+   "group_title": "Dataset 訓練資料"
+  },
+  {
+   "id": "08-03",
+   "obs": "增加資料後能力下降",
+   "cause": "噪音、標註或分布變化",
+   "test": "資料抽驗、分組評估",
+   "act": "Dataset audit",
+   "group": "08",
+   "group_title": "Dataset 訓練資料"
+  },
+  {
+   "id": "08-04",
+   "obs": "特定類型錯誤率高",
+   "cause": "資料不均或任務困難",
+   "test": "分組統計",
+   "act": "補充代表性樣本",
+   "group": "08",
+   "group_title": "Dataset 訓練資料"
+  },
+  {
+   "id": "08-05",
+   "obs": "只輸出最常見答案",
+   "cause": "類別失衡或捷徑",
+   "test": "混淆矩陣、平衡測試",
+   "act": "調整 sampling 或 loss",
+   "group": "08",
+   "group_title": "Dataset 訓練資料"
+  },
+  {
+   "id": "08-06",
+   "obs": "依賴固定輸入格式",
+   "cause": "格式偏誤",
+   "test": "語義等價格式測驗",
+   "act": "增加格式變化",
+   "group": "08",
+   "group_title": "Dataset 訓練資料"
+  },
+  {
+   "id": "08-07",
+   "obs": "改變數字位置後失敗",
+   "cause": "位置捷徑或輸入語義改變",
+   "test": "等價排列與位置測驗",
+   "act": "隨機化合法排列",
+   "group": "08",
+   "group_title": "Dataset 訓練資料"
+  },
+  {
+   "id": "08-08",
+   "obs": "相似輸入出現矛盾答案",
+   "cause": "標註不一致或語義差異",
+   "test": "重算標籤、檢查規格",
+   "act": "建立標註驗證器",
+   "group": "08",
+   "group_title": "Dataset 訓練資料"
+  },
+  {
+   "id": "08-09",
+   "obs": "少量資料得極高測驗分數",
+   "cause": "洩漏或任務簡單",
+   "test": "去重、獨立生成測試",
+   "act": "隔離資料與評估",
+   "group": "08",
+   "group_title": "Dataset 訓練資料"
+  },
+  {
+   "id": "08-10",
+   "obs": "罕見情況表現差",
+   "cause": "長尾不足",
+   "test": "分層長尾測試",
+   "act": "補充 edge case",
+   "group": "08",
+   "group_title": "Dataset 訓練資料"
+  },
+  {
+   "id": "08-11",
+   "obs": "隨機分割正常、其他分割失敗",
+   "cause": "分布依賴",
+   "test": "group split、OOD",
+   "act": "改進分割與資料分布",
+   "group": "08",
+   "group_title": "Dataset 訓練資料"
+  },
+  {
+   "id": "08-12",
+   "obs": "增加資料邊際效益降低",
+   "cause": "重複或飽和",
+   "test": "資料消融與學習曲線",
+   "act": "測試 hard example mining",
+   "group": "08",
+   "group_title": "Dataset 訓練資料"
+  },
+  {
+   "id": "09-01",
+   "obs": "已知題目全對、未知題目全錯",
+   "cause": "記憶或分布差異",
+   "test": "同分布獨立新題",
+   "act": "改進資料與泛化目標",
+   "group": "09",
+   "group_title": "Generalization 學會與背誦"
+  },
+  {
+   "id": "09-02",
+   "obs": "新數字組合可以答對",
+   "cause": "可能學會組合規則",
+   "test": "獨立多樣組合與邊界題",
+   "act": "擴大泛化測驗",
+   "group": "09",
+   "group_title": "Generalization 學會與背誦"
+  },
+  {
+   "id": "09-03",
+   "obs": "短位元正常、長位元失敗",
+   "cause": "長度泛化不足",
+   "test": "未見長度曲線",
+   "act": "長度課程與外推測試",
+   "group": "09",
+   "group_title": "Generalization 學會與背誦"
+  },
+  {
+   "id": "09-04",
+   "obs": "中間長度正常、極端長度失敗",
+   "cause": "OOD 泛化不足",
+   "test": "邊界和長度分組",
+   "act": "加入極端案例與獨立測試",
+   "group": "09",
+   "group_title": "Generalization 學會與背誦"
+  },
+  {
+   "id": "09-05",
+   "obs": "改變輸入順序就失敗",
+   "cause": "未學會對稱性或語義改變",
+   "test": "合法交換測驗",
+   "act": "對稱性資料與目標",
+   "group": "09",
+   "group_title": "Generalization 學會與背誦"
+  },
+  {
+   "id": "09-06",
+   "obs": "能回答結果但無法逆向",
+   "cause": "只學到單向映射或逆向較難",
+   "test": "正逆向獨立評估",
+   "act": "分別訓練，不假定等難度",
+   "group": "09",
+   "group_title": "Generalization 學會與背誦"
+  },
+  {
+   "id": "09-07",
+   "obs": "訓練滿分後測驗突然進步",
+   "cause": "可能 Grokking",
+   "test": "持續觀察驗證集與多 seed",
+   "act": "在預算內延長訓練",
+   "group": "09",
+   "group_title": "Generalization 學會與背誦"
+  },
+  {
+   "id": "09-08",
+   "obs": "只會固定解題步驟",
+   "cause": "可能缺乏演算法泛化",
+   "test": "改變問題結構與中間狀態",
+   "act": "多種合法解法與任務變體",
+   "group": "09",
+   "group_title": "Generalization 學會與背誦"
+  },
+  {
+   "id": "09-09",
+   "obs": "常見數字正常、罕見數字失敗",
+   "cause": "分布偏誤",
+   "test": "平衡隨機及邊界題",
+   "act": "改善資料分布",
+   "group": "09",
+   "group_title": "Generalization 學會與背誦"
+  },
+  {
+   "id": "09-10",
+   "obs": "隨機測驗良好、極端案例失敗",
+   "cause": "邊界條件不足",
+   "test": "adversarial / edge test",
+   "act": "補充邊界資料",
+   "group": "09",
+   "group_title": "Generalization 學會與背誦"
+  },
+  {
+   "id": "09-11",
+   "obs": "答案正確但中間步驟錯",
+   "cause": "捷徑、表示不同或評估錯誤",
+   "test": "驗證中間結果與合法替代解",
+   "act": "必要時加入中間監督",
+   "group": "09",
+   "group_title": "Generalization 學會與背誦"
+  },
+  {
+   "id": "09-12",
+   "obs": "能力只在固定 seed 出現",
+   "cause": "結果不穩定",
+   "test": "多 seed 重複",
+   "act": "報告變異與穩定性",
+   "group": "09",
+   "group_title": "Generalization 學會與背誦"
+  },
+  {
+   "id": "10-01",
+   "obs": "學會 B 後忘記 A",
+   "cause": "災難性遺忘",
+   "test": "A/B 獨立回歸測試",
+   "act": "replay、蒸餾",
+   "group": "10",
+   "group_title": "Continual Learning 多任務與持續學習"
+  },
+  {
+   "id": "10-02",
+   "obs": "A 進步但 B 退步",
+   "cause": "任務衝突或取樣失衡",
+   "test": "逐任務 loss 與梯度",
+   "act": "調整任務權重",
+   "group": "10",
+   "group_title": "Continual Learning 多任務與持續學習"
+  },
+  {
+   "id": "10-03",
+   "obs": "A/B 皆比單獨訓練差",
+   "cause": "negative transfer",
+   "test": "同算力單任務對照",
+   "act": "分析共享結構",
+   "group": "10",
+   "group_title": "Continual Learning 多任務與持續學習"
+  },
+  {
+   "id": "10-04",
+   "obs": "A/B 一起訓練更好",
+   "cause": "positive transfer",
+   "test": "同預算與多 seed",
+   "act": "保留共享訓練",
+   "group": "10",
+   "group_title": "Continual Learning 多任務與持續學習"
+  },
+  {
+   "id": "10-05",
+   "obs": "簡單任務主導總 Loss",
+   "cause": "尺度或 token 數失衡",
+   "test": "分任務梯度與 loss",
+   "act": "loss normalization",
+   "group": "10",
+   "group_title": "Continual Learning 多任務與持續學習"
+  },
+  {
+   "id": "10-06",
+   "obs": "模型忽略罕見任務",
+   "cause": "取樣不均",
+   "test": "逐任務樣本數及分數",
+   "act": "調整 sampling",
+   "group": "10",
+   "group_title": "Continual Learning 多任務與持續學習"
+  },
+  {
+   "id": "10-07",
+   "obs": "不同任務梯度方向相反",
+   "cause": "gradient conflict",
+   "test": "逐任務 gradient cosine",
+   "act": "測試 PCGrad 或權重調整",
+   "group": "10",
+   "group_title": "Continual Learning 多任務與持續學習"
+  },
+  {
+   "id": "10-08",
+   "obs": "新任務一直無法學會",
+   "cause": "舊結構限制或訓練錯誤",
+   "test": "單任務對照、可訓練參數檢查",
+   "act": "漸進解凍",
+   "group": "10",
+   "group_title": "Continual Learning 多任務與持續學習"
+  },
+  {
+   "id": "10-09",
+   "obs": "凍結舊層後新任務無進步",
+   "cause": "可訓練容量不足",
+   "test": "解凍與新增模組對照",
+   "act": "漸進解凍或增加模組",
+   "group": "10",
+   "group_title": "Continual Learning 多任務與持續學習"
+  },
+  {
+   "id": "10-10",
+   "obs": "解凍後舊能力迅速下降",
+   "cause": "能力覆寫",
+   "test": "舊任務 Gate、權重變化",
+   "act": "分層 LR、教師蒸餾",
+   "group": "10",
+   "group_title": "Continual Learning 多任務與持續學習"
+  },
+  {
+   "id": "10-11",
+   "obs": "新增 Expert 後舊能力保留",
+   "cause": "可能適合模組化",
+   "test": "路由與負載、同預算對照",
+   "act": "測試專家分工",
+   "group": "10",
+   "group_title": "Continual Learning 多任務與持續學習"
+  },
+  {
+   "id": "10-12",
+   "obs": "同輸入在不同任務答案混亂",
+   "cause": "任務識別不明",
+   "test": "任務標籤與輸入格式",
+   "act": "Task token 或條件化",
+   "group": "10",
+   "group_title": "Continual Learning 多任務與持續學習"
+  },
+  {
+   "id": "11-01",
+   "obs": "擴張後立即 Loss 暴增",
+   "cause": "映射破壞函數或尺度",
+   "test": "擴張前後 logits、配置檢查",
+   "act": "回滾與修正映射",
+   "group": "11",
+   "group_title": "Growth 模型擴張"
+  },
+  {
+   "id": "11-02",
+   "obs": "擴張後初始輸出相同",
+   "cause": "可能保留初始函數",
+   "test": "多輸入 logits、mask、位置測試",
+   "act": "驗證後進入訓練",
+   "group": "11",
+   "group_title": "Growth 模型擴張"
+  },
+  {
+   "id": "11-03",
+   "obs": "新增參數始終不變",
+   "cause": "無梯度或 optimizer 遺漏",
+   "test": "grad、參數群組、更新差分",
+   "act": "修正初始化與 optimizer",
+   "group": "11",
+   "group_title": "Growth 模型擴張"
+  },
+  {
+   "id": "11-04",
+   "obs": "新舊神經元始終相同",
+   "cause": "對稱性未解除",
+   "test": "逐步比較梯度與權重",
+   "act": "非對稱初始化",
+   "group": "11",
+   "group_title": "Growth 模型擴張"
+  },
+  {
+   "id": "11-05",
+   "obs": "速度下降但能力不變",
+   "cause": "新容量未有效利用",
+   "test": "同算力基準、消融",
+   "act": "縮減或調整訓練",
+   "group": "11",
+   "group_title": "Growth 模型擴張"
+  },
+  {
+   "id": "11-06",
+   "obs": "增加深度後不穩",
+   "cause": "訊號尺度失衡",
+   "test": "殘差及梯度範數",
+   "act": "residual scaling、warmup",
+   "group": "11",
+   "group_title": "Growth 模型擴張"
+  },
+  {
+   "id": "11-07",
+   "obs": "增加寬度後能力消失",
+   "cause": "normalization 或權重映射錯誤",
+   "test": "矩陣形狀、logits 等效",
+   "act": "修正權重轉換",
+   "group": "11",
+   "group_title": "Growth 模型擴張"
+  },
+  {
+   "id": "11-08",
+   "obs": "新層快速學習且舊能力保留",
+   "cause": "遷移可能成功",
+   "test": "獨立泛化與成本評估",
+   "act": "接受候選但持續監控",
+   "group": "11",
+   "group_title": "Growth 模型擴張"
+  },
+  {
+   "id": "11-09",
+   "obs": "新層快速學習但舊能力下降",
+   "cause": "新舊能力衝突",
+   "test": "舊任務回歸測試",
+   "act": "分層 LR、replay",
+   "group": "11",
+   "group_title": "Growth 模型擴張"
+  },
+  {
+   "id": "11-10",
+   "obs": "不如同尺寸從零訓練",
+   "cause": "成長算子或訓練配置不佳",
+   "test": "同成本及同終尺寸比較",
+   "act": "改用其他成長方法",
+   "group": "11",
+   "group_title": "Growth 模型擴張"
+  },
+  {
+   "id": "11-11",
+   "obs": "多次擴張後出現冗餘",
+   "cause": "複製結構未分化",
+   "test": "相關性與聯合消融",
+   "act": "測試剪枝",
+   "group": "11",
+   "group_title": "Growth 模型擴張"
+  },
+  {
+   "id": "11-12",
+   "obs": "擴張成本高於從零訓練",
+   "cause": "成長策略不經濟",
+   "test": "計入所有階段、診斷 FLOPs",
+   "act": "停止或調整成長策略",
+   "group": "11",
+   "group_title": "Growth 模型擴張"
+  },
+  {
+   "id": "12-01",
+   "obs": "剪枝後能力不變",
+   "cause": "可能冗餘",
+   "test": "跨任務及長尾 Gate",
+   "act": "進一步驗證",
+   "group": "12",
+   "group_title": "Pruning 模型剪枝"
+  },
+  {
+   "id": "12-02",
+   "obs": "剪枝後能力小幅下降",
+   "cause": "可能可恢復",
+   "test": "恢復訓練曲線",
+   "act": "限預算 recovery training",
+   "group": "12",
+   "group_title": "Pruning 模型剪枝"
+  },
+  {
+   "id": "12-03",
+   "obs": "剪枝後能力大幅下降",
+   "cause": "移除重要結構",
+   "test": "逐組消融、回歸測試",
+   "act": "回滾",
+   "group": "12",
+   "group_title": "Pruning 模型剪枝"
+  },
+  {
+   "id": "12-04",
+   "obs": "部分能力正常、部分消失",
+   "cause": "專門功能受損",
+   "test": "逐任務 Gate",
+   "act": "保護關鍵結構",
+   "group": "12",
+   "group_title": "Pruning 模型剪枝"
+  },
+  {
+   "id": "12-05",
+   "obs": "剪枝後 Loss 上升但 Accuracy 不變",
+   "cause": "信心或分布改變",
+   "test": "logits、校準及長尾",
+   "act": "依目標判定是否接受",
+   "group": "12",
+   "group_title": "Pruning 模型剪枝"
+  },
+  {
+   "id": "12-06",
+   "obs": "單獨剪除正常、同時失敗",
+   "cause": "結構互補",
+   "test": "聯合消融",
+   "act": "減少剪枝比例",
+   "group": "12",
+   "group_title": "Pruning 模型剪枝"
+  },
+  {
+   "id": "12-07",
+   "obs": "剪枝後能力反而提升",
+   "cause": "正則化或抽樣波動",
+   "test": "獨立驗證、多 seed",
+   "act": "確認後接受",
+   "group": "12",
+   "group_title": "Pruning 模型剪枝"
+  },
+  {
+   "id": "12-08",
+   "obs": "VRAM 沒下降",
+   "cause": "矩陣形狀或記憶體主因未變",
+   "test": "實測權重、activation 與 allocator",
+   "act": "結構化剪枝或其他節省策略",
+   "group": "12",
+   "group_title": "Pruning 模型剪枝"
+  },
+  {
+   "id": "12-09",
+   "obs": "推論沒加速",
+   "cause": "kernel 或硬體不匹配",
+   "test": "固定負載 profiling",
+   "act": "調整結構或推論引擎",
+   "group": "12",
+   "group_title": "Pruning 模型剪枝"
+  },
+  {
+   "id": "12-10",
+   "obs": "恢復訓練長期無效",
+   "cause": "容量或關鍵功能不足",
+   "test": "教師差距、減少剪枝對照",
+   "act": "回滾或降低剪枝量",
+   "group": "12",
+   "group_title": "Pruning 模型剪枝"
+  },
+  {
+   "id": "12-11",
+   "obs": "蒸餾能恢復能力",
+   "cause": "教師可能有效",
+   "test": "與僅真實標籤對照",
+   "act": "保留教師模型",
+   "group": "12",
+   "group_title": "Pruning 模型剪枝"
+  },
+  {
+   "id": "12-12",
+   "obs": "同參數量不同剪枝模型差距大",
+   "cause": "形狀效率不同",
+   "test": "同預算與多 seed",
+   "act": "搜尋深寬配置",
+   "group": "12",
+   "group_title": "Pruning 模型剪枝"
+  },
+  {
+   "id": "13-01",
+   "obs": "LR 太小且進步緩慢",
+   "cause": "更新幅度不足",
+   "test": "LR sweep、更新比例",
+   "act": "在穩定範圍增加 LR",
+   "group": "13",
+   "group_title": "Hyperparameter 超參數"
+  },
+  {
+   "id": "13-02",
+   "obs": "LR 太大且 Loss 震盪",
+   "cause": "更新過大",
+   "test": "降低 LR 的對照",
+   "act": "降低 LR",
+   "group": "13",
+   "group_title": "Hyperparameter 超參數"
+  },
+  {
+   "id": "13-03",
+   "obs": "初期容易發散",
+   "cause": "初始更新過大或數值問題",
+   "test": "梯度範數、warmup 對照",
+   "act": "warmup、修正初始化",
+   "group": "13",
+   "group_title": "Hyperparameter 超參數"
+  },
+  {
+   "id": "13-04",
+   "obs": "後期 Loss 停滯",
+   "cause": "LR schedule 或容量",
+   "test": "schedule 對照",
+   "act": "測試不同 decay",
+   "group": "13",
+   "group_title": "Hyperparameter 超參數"
+  },
+  {
+   "id": "13-05",
+   "obs": "Batch 小且梯度不穩",
+   "cause": "梯度估計噪音",
+   "test": "相同 token 預算對照",
+   "act": "增加有效 batch",
+   "group": "13",
+   "group_title": "Hyperparameter 超參數"
+  },
+  {
+   "id": "13-06",
+   "obs": "Batch 增大後泛化變差",
+   "cause": "最佳化動態改變",
+   "test": "匹配步數與 token 對照",
+   "act": "重新調 LR、步數",
+   "group": "13",
+   "group_title": "Hyperparameter 超參數"
+  },
+  {
+   "id": "13-07",
+   "obs": "Weight decay 太大且欠擬合",
+   "cause": "過度限制",
+   "test": "decay sweep",
+   "act": "降低 weight decay",
+   "group": "13",
+   "group_title": "Hyperparameter 超參數"
+  },
+  {
+   "id": "13-08",
+   "obs": "Weight decay 小且過擬合",
+   "cause": "正則化可能不足",
+   "test": "驗證曲線與 decay sweep",
+   "act": "測試提高 weight decay",
+   "group": "13",
+   "group_title": "Hyperparameter 超參數"
+  },
+  {
+   "id": "13-09",
+   "obs": "Dropout 增加後不收斂",
+   "cause": "正則化過強",
+   "test": "dropout 對照",
+   "act": "降低 dropout",
+   "group": "13",
+   "group_title": "Hyperparameter 超參數"
+  },
+  {
+   "id": "13-10",
+   "obs": "更換 optimizer 後變差",
+   "cause": "配置不再適用",
+   "test": "重新調參公平對照",
+   "act": "搜尋合適配置",
+   "group": "13",
+   "group_title": "Hyperparameter 超參數"
+  },
+  {
+   "id": "13-11",
+   "obs": "梯度累積結果異常",
+   "cause": "loss scaling、更新頻率錯誤",
+   "test": "與等效大 batch 對照",
+   "act": "檢查 accumulation",
+   "group": "13",
+   "group_title": "Hyperparameter 超參數"
+  },
+  {
+   "id": "13-12",
+   "obs": "同 LR 對不同層效果差",
+   "cause": "層間尺度與需求不同",
+   "test": "相對更新比例",
+   "act": "測試 layer-wise LR",
+   "group": "13",
+   "group_title": "Hyperparameter 超參數"
+  },
+  {
+   "id": "14-01",
+   "obs": "FP16 出現 NaN",
+   "cause": "溢位或非法運算",
+   "test": "首個非有限張量、FP32 對照",
+   "act": "BF16 或正確 loss scaling，修正運算",
+   "group": "14",
+   "group_title": "Numerical / Hardware 數值與硬體"
+  },
+  {
+   "id": "14-02",
+   "obs": "FP16 梯度大量為零",
+   "cause": "下溢",
+   "test": "比較 FP32 梯度",
+   "act": "GradScaler 或 BF16",
+   "group": "14",
+   "group_title": "Numerical / Hardware 數值與硬體"
+  },
+  {
+   "id": "14-03",
+   "obs": "BF16 與 FP32 結果差異大",
+   "cause": "精度敏感",
+   "test": "逐算子精度對照",
+   "act": "局部 FP32 計算",
+   "group": "14",
+   "group_title": "Numerical / Hardware 數值與硬體"
+  },
+  {
+   "id": "14-04",
+   "obs": "量化後特定任務失敗",
+   "cause": "敏感層精度不足",
+   "test": "逐層量化消融",
+   "act": "混合精度量化",
+   "group": "14",
+   "group_title": "Numerical / Hardware 數值與硬體"
+  },
+  {
+   "id": "14-05",
+   "obs": "GPU VRAM 不足",
+   "cause": "activation、optimizer 或參數過大",
+   "test": "記憶體分解",
+   "act": "checkpointing、microbatch 或分片",
+   "group": "14",
+   "group_title": "Numerical / Hardware 數值與硬體"
+  },
+  {
+   "id": "14-06",
+   "obs": "GPU 使用率長期偏低",
+   "cause": "資料供應、同步瓶頸",
+   "test": "Profiler timeline",
+   "act": "改善 DataLoader 或通訊",
+   "group": "14",
+   "group_title": "Numerical / Hardware 數值與硬體"
+  },
+  {
+   "id": "14-07",
+   "obs": "增加 GPU 卻更慢",
+   "cause": "跨卡通訊成本",
+   "test": "單卡與多卡等負載對照",
+   "act": "調整平行策略",
+   "group": "14",
+   "group_title": "Numerical / Hardware 數值與硬體"
+  },
+  {
+   "id": "14-08",
+   "obs": "CPU 高、GPU 低",
+   "cause": "CPU 處理瓶頸",
+   "test": "資料管線 profiling",
+   "act": "預處理、prefetch",
+   "group": "14",
+   "group_title": "Numerical / Hardware 數值與硬體"
+  },
+  {
+   "id": "14-09",
+   "obs": "速度週期性降低",
+   "cause": "評估、存檔或 I/O",
+   "test": "事件時間軸",
+   "act": "調整排程與 I/O",
+   "group": "14",
+   "group_title": "Numerical / Hardware 數值與硬體"
+  },
+  {
+   "id": "14-10",
+   "obs": "序列變長後 VRAM 暴增",
+   "cause": "attention 或 activation 成本",
+   "test": "記憶體 profiling",
+   "act": "FlashAttention、checkpointing",
+   "group": "14",
+   "group_title": "Numerical / Hardware 數值與硬體"
+  },
+  {
+   "id": "14-11",
+   "obs": "大量 optimizer step 被跳過",
+   "cause": "混合精度溢位",
+   "test": "loss scale、overflow 記錄",
+   "act": "修正數值原因",
+   "group": "14",
+   "group_title": "Numerical / Hardware 數值與硬體"
+  },
+  {
+   "id": "14-12",
+   "obs": "載入 checkpoint 後 Loss 跳升",
+   "cause": "optimizer、scheduler 或資料狀態遺失",
+   "test": "resume 等效測試",
+   "act": "保存完整狀態",
+   "group": "14",
+   "group_title": "Numerical / Hardware 數值與硬體"
+  },
+  {
+   "id": "15-01",
+   "obs": "Token Accuracy 高但整題錯誤",
+   "cause": "局部指標掩蓋整體",
+   "test": "Exact Match、逐題驗證",
+   "act": "提高整題指標權重",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-02",
+   "obs": "低位正確、高位錯誤",
+   "cause": "可能進位或長距依賴",
+   "test": "逐位元和進位分組",
+   "act": "針對性資料與架構對照",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-03",
+   "obs": "高位正確、低位錯誤",
+   "cause": "生成順序或局部運算",
+   "test": "不同輸出順序對照",
+   "act": "分析 token 順序",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-04",
+   "obs": "不進位正常、進位失敗",
+   "cause": "carry 未泛化",
+   "test": "控制 carry 長度的測驗",
+   "act": "進位專用課程",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-05",
+   "obs": "不借位正常、借位失敗",
+   "cause": "borrow 未泛化",
+   "test": "控制 borrow 長度測驗",
+   "act": "借位專用課程",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-06",
+   "obs": "小數乘法正常、大數失敗",
+   "cause": "長度泛化或容量",
+   "test": "按位元長度分組",
+   "act": "課程學習與長度外推",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-07",
+   "obs": "乘法正常、除法失敗",
+   "cause": "逆向任務未學會",
+   "test": "獨立除法測驗",
+   "act": "分開訓練",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-08",
+   "obs": "乘除法正常、因數分解失敗",
+   "cause": "計算難度不同",
+   "test": "分解規模曲線、演算法基線",
+   "act": "重新評估方法，不盲目擴張",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-09",
+   "obs": "輸出因數但乘積不等於原數",
+   "cause": "算術一致性不足",
+   "test": "確定性乘積驗證",
+   "act": "加入驗證器與錯誤回饋",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-10",
+   "obs": "能分解合數但無法判斷質數",
+   "cause": "質數判定是獨立能力",
+   "test": "獨立質數與合數測驗",
+   "act": "另設質數判定任務",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-11",
+   "obs": "輸出數字長度錯誤",
+   "cause": "EOS、格式或長度預測問題",
+   "test": "解析與終止測試",
+   "act": "修正格式與生成策略",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-12",
+   "obs": "A×B 正常、B×A 失敗",
+   "cause": "交換律未泛化",
+   "test": "交換對照",
+   "act": "對稱性測驗與訓練",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-13",
+   "obs": "第一個錯誤位元後持續出錯",
+   "cause": "自回歸誤差累積",
+   "test": "Teacher forcing 與自由生成比較",
+   "act": "改進生成與訓練策略",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-14",
+   "obs": "換二進位與十六進位格式後失敗",
+   "cause": "依賴編碼或未訓練新格式",
+   "test": "各表示法控制實驗",
+   "act": "明確格式或多表示訓練",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-15",
+   "obs": "低位元 Gate 通過、高位元失敗",
+   "cause": "長度或演算法複雜度瓶頸",
+   "test": "分離容量、長度及算法對照",
+   "act": "依證據選擇處置",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-16",
+   "obs": "同題重複推論結果不一致",
+   "cause": "取樣或非確定性",
+   "test": "greedy、固定環境重跑",
+   "act": "關閉取樣並檢查數值差異",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  },
+  {
+   "id": "15-17",
+   "obs": "固定三題 Gate 全對、大量隨機題失敗",
+   "cause": "Gate 樣本不足",
+   "test": "獨立、動態及分層測驗",
+   "act": "擴大樣本，保留封存測試",
+   "group": "15",
+   "group_title": "Mathematical Models 數學與演算法模型"
+  }
+ ],
+ "curves": [
+  [
+   "正常收斂",
+   [
+    90,
+    65,
+    43,
+    27,
+    19,
+    14,
+    11,
+    9
+   ],
+   [
+    95,
+    72,
+    52,
+    36,
+    27,
+    23,
+    21,
+    20
+   ]
+  ],
+  [
+   "過擬合",
+   [
+    90,
+    65,
+    43,
+    27,
+    19,
+    14,
+    11,
+    9
+   ],
+   [
+    95,
+    70,
+    49,
+    33,
+    28,
+    35,
+    47,
+    60
+   ]
+  ],
+  [
+   "欠擬合",
+   [
+    90,
+    78,
+    69,
+    64,
+    62,
+    61,
+    60,
+    60
+   ],
+   [
+    95,
+    84,
+    76,
+    71,
+    68,
+    67,
+    67,
+    66
+   ]
+  ],
+  [
+   "不穩定",
+   [
+    90,
+    40,
+    81,
+    33,
+    68,
+    22,
+    56,
+    37
+   ],
+   [
+    95,
+    60,
+    85,
+    48,
+    73,
+    41,
+    67,
+    50
+   ]
+  ],
+  [
+   "停滯",
+   [
+    90,
+    65,
+    43,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   [
+    95,
+    72,
+    52,
+    42,
+    42,
+    42,
+    42,
+    42
+   ]
+  ],
+  [
+   "發散",
+   [
+    90,
+    60,
+    40,
+    25,
+    47,
+    75,
+    95,
+    110
+   ],
+   [
+    95,
+    70,
+    50,
+    32,
+    55,
+    85,
+    105,
+    115
+   ]
+  ]
+ ],
+ "research_areas": [
+  "AutoML",
+  "HPO",
+  "NAS",
+  "Model Diagnostics",
+  "Mechanistic Interpretability",
+  "Network Morphism",
+  "Dynamic Neural Networks",
+  "Adaptive Computation",
+  "Continual Learning",
+  "Curriculum Learning",
+  "Distillation",
+  "Neuroevolution",
+  "Meta-Learning。"
+ ],
+ "references": [
+  "Google Deep Learning Tuning Playbook",
+  "A Recipe for Training Neural Networks",
+  "Grokking: Generalization Beyond Overfitting",
+  "What Algorithms Can Transformers Learn?",
+  "NVIDIA Model Optimizer",
+  "PyTorch Automatic Mixed Precision"
+ ]
+}

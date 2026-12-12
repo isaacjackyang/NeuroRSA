@@ -1,0 +1,5 @@
+{
+  "content": "{\"error\": \"internal server error\"}",
+  "finish_reason": "stop",
+  "http_status": 500
+}

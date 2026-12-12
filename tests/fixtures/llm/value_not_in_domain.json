@@ -1,0 +1,5 @@
+{
+  "content": "{\"changed_key\": \"precision\", \"after_value\": \"fp8\", \"hypothesis\": \"值不在值域。\"}",
+  "finish_reason": "stop",
+  "http_status": 200
+}

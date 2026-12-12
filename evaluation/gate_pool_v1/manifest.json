@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "task": "factor",
+  "policy": "cumulative 100 percent",
+  "blocks": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "per_block_per_level": 3,
+  "dataset_index_sha256": "098266034b50dafaa3b139bfaa8e435bd473a0c6c6e39b1f64548ff94605b2d6",
+  "existing_blind_manifest_sha256": "104a51c07ea8e5209479141991022653d92d9b94acda2b768fb72d1d271425be",
+  "profiles": {
+    "16": {
+      "A": {
+        "questions": "rsa_16/questions/A.ndjson",
+        "answers": "rsa_16/answer_keys/A.ndjson",
+        "rows": 3,
+        "questions_sha256": "a79eb42eb0e962ec9fece3ba77a841ca1f35a4ddea1559a210e2bea71cf66312",
+        "answers_sha256": "f4d551341f86348138cece177b00dd45e5664ba722eed12af064a859c0d6f735"
+      },
+      "B": {
+        "questions": "rsa_16/questions/B.ndjson",
+        "answers": "rsa_16/answer_keys/B.ndjson",
+        "rows": 3,
+        "questions_sha256": "498d80277764095cfd074169a128377c1e74ab87ef29b54ada3eab4b757a9ea9",
+        "answers_sha256": "7af4830d93f2894d0ae1b1f9f56e1b762855327893b6e85df01979217d6c7a89"
+      },
+      "C": {
+        "questions": "rsa_16/questions/C.ndjson",
+        "answers": "rsa_16/answer_keys/C.ndjson",
+        "rows": 3,
+        "questions_sha256": "a3e72df7bda307d600f3a1fb2f8ae6b4c8aa9c42081ca43ec5d41cd7a2f4265f",
+        "answers_sha256": "e41fa57d4887c2d02a89deb69782fa17cc136870a8cecbe766d04384532fb2e6"
+      },
+      "D": {
+        "questions": "rsa_16/questions/D.ndjson",
+        "answers": "rsa_16/answer_keys/D.ndjson",
+        "rows": 3,
+        "questions_sha256": "38471f227f009eeef32f21743e0a24f1a5bfe8690bd53b5c5572ff4327ef1941",
+        "answers_sha256": "b810ed8838095ed37769b9b24678f8e53d2c921e663a83bc5bb44f3be67739eb"
+      },
+      "E": {
+        "questions": "rsa_16/questions/E.ndjson",
+        "answers": "rsa_16/answer_keys/E.ndjson",
+        "rows": 3,
+        "questions_sha256": "53c028226741b3924712c1997e2171b59e0dbe2ebaa03d332ab646cb99b74c26",
+        "answers_sha256": "c81db6f9da1e807aef02aadf8ef238164f0107c736e922a785bc0520378867f3"
+      }
+    },
+    "128": {
+      "A": {
+        "questions": "rsa_128/questions/A.ndjson",
+        "answers": "rsa_128/answer_keys/A.ndjson",
+        "rows": 3,
+        "questions_sha256": "be24dd525a800cb1daaa41a7325171674eb5a9e9f139e629a27df2cd2b83e417",
+        "answers_sha256": "24c406af6bb7812df8e003144da756e5722bf7e5ccacbb100fe94ca5426ccb2c"
+      },
+      "B": {
+        "questions": "rsa_128/questions/B.ndjson",
+        "answers": "rsa_128/answer_keys/B.ndjson",
+        "rows": 3,
+        "questions_sha256": "ec8dd863471d84505e6e2ee7579a06fe190b23c9d22ed11baf217e2348019308",
+        "answers_sha256": "31df1e1837159294a7fe07ba572e33bf2ca474ddcd4e51fb3e81f9414a3ad4d9"
+      },
+      "C": {
+        "questions": "rsa_128/questions/C.ndjson",
+        "answers": "rsa_128/answer_keys/C.ndjson",
+        "rows": 3,
+        "questions_sha256": "d071c48d1fc83b9a23b1380786ecda1fc7965580d6bc65414bb3e9ce1433010a",
+        "answers_sha256": "24d6576c560a5e8f286491948d8667e6d177e82da72600b838a1a641c03677b7"
+      },
+      "D": {
+        "questions": "rsa_128/questions/D.ndjson",
+        "answers": "rsa_128/answer_keys/D.ndjson",
+        "rows": 3,
+        "questions_sha256": "6115955a90f01285b636630d1d9151fb6db74abc30eb62a587d5b306fbc8ac8b",
+        "answers_sha256": "2ab183e8a62af408b2db01c3e441a6ebcfdb7c72f340afc2d75e73d788f86125"
+      },
+      "E": {
+        "questions": "rsa_128/questions/E.ndjson",
+        "answers": "rsa_128/answer_keys/E.ndjson",
+        "rows": 3,
+        "questions_sha256": "db2efec8cb8048022dd87e3b544a20ec9a03a7639ded1d5796d77000268fb902",
+        "answers_sha256": "8673efacaa914f4deac17877ca3f6df25a99e695ebb3d3da4998c7b29ce04a77"
+      }
+    },
+    "256": {
+      "A": {
+        "questions": "rsa_256/questions/A.ndjson",
+        "answers": "rsa_256/answer_keys/A.ndjson",
+        "rows": 3,
+        "questions_sha256": "14d849f87aeaf94eff386caf962588fa2bf5755aef0b0938253a031bec4919be",
+        "answers_sha256": "87b94f46c51d12325667a79cad71dd86e4d4311869d82b759fee7e690f530b54"
+      },
+      "B": {
+        "questions": "rsa_256/questions/B.ndjson",
+        "answers": "rsa_256/answer_keys/B.ndjson",
+        "rows": 3,
+        "questions_sha256": "4911e67b246f827bd495b8f82b587fb353fe00bb579605628a8e6be78b2b7382",
+        "answers_sha256": "93f3b833bd55bff3964548d8eafb651f39ac70af16dfa845652abf63cda4a4e9"
+      },
+      "C": {
+        "questions": "rsa_256/questions/C.ndjson",
+        "answers": "rsa_256/answer_keys/C.ndjson",
+        "rows": 3,
+        "questions_sha256": "43de675da464c8eaa6fa3a8ff82bc5e23b73e6bec6059736a093d7cd210bb5b0",
+        "answers_sha256": "48daa4d9909eb38a4d95103b19b7c25f710c16f13677ddf3c11e40f9ebfd6a6c"
+      },
+      "D": {
+        "questions": "rsa_256/questions/D.ndjson",
+        "answers": "rsa_256/answer_keys/D.ndjson",
+        "rows": 3,
+        "questions_sha256": "bb5856dd81ccd27229d97b4ee1adbc3814dd6a33fcbffcec58815e360f5889ff",
+        "answers_sha256": "8278316a9076d1a15249df8140dcfa1c0972d46c707f3afe02147e766346d6c2"
+      },
+      "E": {
+        "questions": "rsa_256/questions/E.ndjson",
+        "answers": "rsa_256/answer_keys/E.ndjson",
+        "rows": 3,
+        "questions_sha256": "49c2131b46096c16889a8a68edb14f927cecccf2d7c2bfd8fdff75423fa24b72",
+        "answers_sha256": "b2f81f65205f8a56231a07b80a5bdcfba0d4dce87bb71e7c0b6641501a48c2af"
+      }
+    },
+    "512": {
+      "A": {
+        "questions": "rsa_512/questions/A.ndjson",
+        "answers": "rsa_512/answer_keys/A.ndjson",
+        "rows": 3,
+        "questions_sha256": "775e3b0aa9146a3462d0e4a7cd171debc6ffaea5ff93c1eb9e84cb40a3699c46",
+        "answers_sha256": "6f3ef6169df52aefd103ecbebfba5a95275127fdf20d5c99441c67850ee991a7"
+      },
+      "B": {
+        "questions": "rsa_512/questions/B.ndjson",
+        "answers": "rsa_512/answer_keys/B.ndjson",
+        "rows": 3,
+        "questions_sha256": "eb81092d71388efac588198f16aa7ee6b2aeffb71ec74d0dd13aa7858cf3fa86",
+        "answers_sha256": "c7db8d5d47d5c47bad1ba59feb8183c08be6a14d7b4e276c1c4227ae30110bf2"
+      },
+      "C": {
+        "questions": "rsa_512/questions/C.ndjson",
+        "answers": "rsa_512/answer_keys/C.ndjson",
+        "rows": 3,
+        "questions_sha256": "170a21c46fa35edb31a8ca0c278bedd3115565491aafef99014334691a7792b4",
+        "answers_sha256": "fb27bcf87b613279878cdedf5c3a6f83bf99d830387fa2873bad02a2278a6940"
+      },
+      "D": {
+        "questions": "rsa_512/questions/D.ndjson",
+        "answers": "rsa_512/answer_keys/D.ndjson",
+        "rows": 3,
+        "questions_sha256": "5664a7c54518348eb563e080a582a83195dacc8c5220d68a3e89e3abfd01a845",
+        "answers_sha256": "fa432fd150dc41862cf7f9fd41c02ea30380df8098860ae8460f4212982addd6"
+      },
+      "E": {
+        "questions": "rsa_512/questions/E.ndjson",
+        "answers": "rsa_512/answer_keys/E.ndjson",
+        "rows": 3,
+        "questions_sha256": "0268a42a657360b3421373342857e34feec7162711e64ca895d704005120320c",
+        "answers_sha256": "fe6a8b781e0fbb4649c677fd006c56a9f6f081da005e925d59c84c09e8c93092"
+      }
+    },
+    "1024": {
+      "A": {
+        "questions": "rsa_1024/questions/A.ndjson",
+        "answers": "rsa_1024/answer_keys/A.ndjson",
+        "rows": 3,
+        "questions_sha256": "f892bbb1de3ab20d8e6f83d298b5ebe5faae0e509a67edeb2e966ad503f2147d",
+        "answers_sha256": "25c98ebb1cf986e29b944aa494968e5630a6322a3f47a2ba4b711fa9f60ee623"
+      },
+      "B": {
+        "questions": "rsa_1024/questions/B.ndjson",
+        "answers": "rsa_1024/answer_keys/B.ndjson",
+        "rows": 3,
+        "questions_sha256": "d068683978d4c492fa67446b6bb6d58149108933ba497f4ff3542634fb8b5180",
+        "answers_sha256": "3a07d8a6c4a4a4ba5c774f5f9378dfaa1b0f2b34b6c7acb57ffbeb32080e2efb"
+      },
+      "C": {
+        "questions": "rsa_1024/questions/C.ndjson",
+        "answers": "rsa_1024/answer_keys/C.ndjson",
+        "rows": 3,
+        "questions_sha256": "831c0e205292846f09d3d3b22c8db64658e79bb64fae064eea9bdd69e152e3b0",
+        "answers_sha256": "4ad15c41dbf428088b7d66901b391e3c7e27f464c8ab99b94017e541368417b4"
+      },
+      "D": {
+        "questions": "rsa_1024/questions/D.ndjson",
+        "answers": "rsa_1024/answer_keys/D.ndjson",
+        "rows": 3,
+        "questions_sha256": "18854c46c7b84f091268edf5df4e2a58da85851e0e84c5235e49e86d62073567",
+        "answers_sha256": "4448764d802754c9951603816e8c0eca017f2720c48472152c8533294fe7b9e0"
+      },
+      "E": {
+        "questions": "rsa_1024/questions/E.ndjson",
+        "answers": "rsa_1024/answer_keys/E.ndjson",
+        "rows": 3,
+        "questions_sha256": "b03ccb148c4bd29b80402e7486c16668f0ea0d7771fa8d80cbd70adfe8af0b3e",
+        "answers_sha256": "5b3e59ad77d1c86c936e757c47f720b95f5b1b13b63953fff203906c93ab0e3d"
+      }
+    },
+    "2048": {
+      "A": {
+        "questions": "rsa_2048/questions/A.ndjson",
+        "answers": "rsa_2048/answer_keys/A.ndjson",
+        "rows": 3,
+        "questions_sha256": "e8820fec3920e18fa4429f30867932820677a64575c5b3797767a013c74af522",
+        "answers_sha256": "1ab4f9bd8d4d6629c6ae5c27d9ac0ea7697878d8b09caddf75c543a8732cbfc2"
+      },
+      "B": {
+        "questions": "rsa_2048/questions/B.ndjson",
+        "answers": "rsa_2048/answer_keys/B.ndjson",
+        "rows": 3,
+        "questions_sha256": "af905040514e68b1dbbaf66306b695fe4414f7b2442210e0fcdcd117f1d0ff25",
+        "answers_sha256": "117992ba469f7bcdccd1d606a6471ef87e3199a929f4591c2e46d9bd29bc0294"
+      },
+      "C": {
+        "questions": "rsa_2048/questions/C.ndjson",
+        "answers": "rsa_2048/answer_keys/C.ndjson",
+        "rows": 3,
+        "questions_sha256": "75a3db630c2ad0ffd0430fe5eed7e2d1d6c5836f9d7007ba10c3d511d72284ec",
+        "answers_sha256": "6ffd03fbbc5c323c78e2bbdc62f79fb3be56daa64201ea1f1d7f6999eac21805"
+      },
+      "D": {
+        "questions": "rsa_2048/questions/D.ndjson",
+        "answers": "rsa_2048/answer_keys/D.ndjson",
+        "rows": 3,
+        "questions_sha256": "a0d3e9a06091dd794868cff9540bf067358c3bc6be9830d4c137685688659509",
+        "answers_sha256": "3ff00ca34aa199f8ebcccb7808e162a7c5bf7322219a642f0949975f1f1b41dd"
+      },
+      "E": {
+        "questions": "rsa_2048/questions/E.ndjson",
+        "answers": "rsa_2048/answer_keys/E.ndjson",
+        "rows": 3,
+        "questions_sha256": "83b9d99b957624b4554afcd90ef0e4090e2397122ae0d58350cfb7d22a3e26eb",
+        "answers_sha256": "5f3fb1a62cbe01142591ec7231a9a8cdac853ca9300a179b90a3383b55388122"
+      }
+    },
+    "3072": {
+      "A": {
+        "questions": "rsa_3072/questions/A.ndjson",
+        "answers": "rsa_3072/answer_keys/A.ndjson",
+        "rows": 3,
+        "questions_sha256": "bac70f4e2594d78c161ad2e6413e2d4fdc5364a71ec78cb9e650041e21f1be9c",
+        "answers_sha256": "93440fa236bb3eff00ae1280601cad6e58fd888c6b72a2a9695d7ead49ba33d7"
+      },
+      "B": {
+        "questions": "rsa_3072/questions/B.ndjson",
+        "answers": "rsa_3072/answer_keys/B.ndjson",
+        "rows": 3,
+        "questions_sha256": "b6fcfeb18364409b9b18a834344fd58f8e6ee3f7bccbe605400dd6337b760f32",
+        "answers_sha256": "bfaf02550ac0ffc572c5280860a6bb8167e711910e4b0384e0f7098dadfefc80"
+      },
+      "C": {
+        "questions": "rsa_3072/questions/C.ndjson",
+        "answers": "rsa_3072/answer_keys/C.ndjson",
+        "rows": 3,
+        "questions_sha256": "d1631fa91915293664d55b495183b222711f35819fb3b207a3630a5f6587727e",
+        "answers_sha256": "4bbbe7927f2af97035f2cf1506ae8b37495ee5f42c0db25d0c64f1af028abacb"
+      },
+      "D": {
+        "questions": "rsa_3072/questions/D.ndjson",
+        "answers": "rsa_3072/answer_keys/D.ndjson",
+        "rows": 3,
+        "questions_sha256": "19aaa18a6fd248635193aff403b9292be1d63c946d2918cfdca706d7d3db18d7",
+        "answers_sha256": "6b4f3475780c8743832f506483a648114535271be2f19d7b7740e01eff79f408"
+      },
+      "E": {
+        "questions": "rsa_3072/questions/E.ndjson",
+        "answers": "rsa_3072/answer_keys/E.ndjson",
+        "rows": 3,
+        "questions_sha256": "f96d6d1be2f73834f30b6b0d43fc59c6960bdbb4d5b61dd08409c612cc604a56",
+        "answers_sha256": "550c20e29354c85852101b03d85ef324ab270c7c0163b335652c76920aa26329"
+      }
+    },
+    "4096": {
+      "A": {
+        "questions": "rsa_4096/questions/A.ndjson",
+        "answers": "rsa_4096/answer_keys/A.ndjson",
+        "rows": 3,
+        "questions_sha256": "0d15469dc8cc9b2cf72961c0ba37cd4a029a9b2772a51465f7b0376b4b3b4d19",
+        "answers_sha256": "c0f4641566f0b61bb643387f5c4a5fa12957e5cb751fdc1475c70847ddfa6612"
+      },
+      "B": {
+        "questions": "rsa_4096/questions/B.ndjson",
+        "answers": "rsa_4096/answer_keys/B.ndjson",
+        "rows": 3,
+        "questions_sha256": "b91da380b5f8dbb8e96bcd272f38e4a501c3519d2680ecf895e738acbbe6f9a8",
+        "answers_sha256": "786c6220c5340f8735377e11f0f3e16194f1df9b32b54138408c2f5bc54262c0"
+      },
+      "C": {
+        "questions": "rsa_4096/questions/C.ndjson",
+        "answers": "rsa_4096/answer_keys/C.ndjson",
+        "rows": 3,
+        "questions_sha256": "7f4f2c863db1caa281f94f97d17d58aaefd8d272e4bf792a2401aab34f835dd2",
+        "answers_sha256": "b744ebba9b8b2199ef1b2ec325c1550061b7a3dcaae72b65bf57825bd2069b51"
+      },
+      "D": {
+        "questions": "rsa_4096/questions/D.ndjson",
+        "answers": "rsa_4096/answer_keys/D.ndjson",
+        "rows": 3,
+        "questions_sha256": "e5763b614ad58d425b9e265515a6e43bbfb07f8a7107504631fc5947785e1304",
+        "answers_sha256": "5eb9382ec8ea1136a5c3738da39d6da675362493818c1172ed43467c01be8266"
+      },
+      "E": {
+        "questions": "rsa_4096/questions/E.ndjson",
+        "answers": "rsa_4096/answer_keys/E.ndjson",
+        "rows": 3,
+        "questions_sha256": "a086dc7393ea822f47541d9538f852d1b10e4fe748423c18698d96d81c107f14",
+        "answers_sha256": "21056215184a89410d6c9ea3fc2710f54992ca83f86d24426c29aea950620c32"
+      }
+    }
+  }
+}

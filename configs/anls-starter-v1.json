@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "task": "multiply",
+  "policy": "adaptive",
+  "seed": 42,
+  "data_seed": 42,
+  "device": "cpu",
+  "precision": "fp32",
+  "model": { "kind": "standard", "hidden": 48, "heads": 4, "blocks": 2, "loops": 1, "modulus_bits": 16 },
+  "learning_rate": 0.0003,
+  "batch_size": 16,
+  "max_steps": 60,
+  "evaluate_every": 20,
+  "min_eval_examples_per_bucket": 16,
+  "promote_exact_match": 0.8,
+  "promote_consecutive_windows": 2,
+  "regression_delta": 0.1,
+  "buckets": [
+    { "name": "low", "c_bits_min": 3, "c_bits_max": 9 },
+    { "name": "mid", "c_bits_min": 10, "c_bits_max": 12 },
+    { "name": "high", "c_bits_min": 13, "c_bits_max": 16 }
+  ],
+  "split_fractions": [0.76, 0.14, 0.1],
+  "initial_mix": [0.8, 0.15, 0.05]
+}

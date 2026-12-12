@@ -1,0 +1,5 @@
+{
+  "content": "{\"changed_key\": \"learning_rate\", \"after_value\": 0.0003, \"hypothesis\": \"底線變體鍵不在白名單。\"}",
+  "finish_reason": "stop",
+  "http_status": 200
+}

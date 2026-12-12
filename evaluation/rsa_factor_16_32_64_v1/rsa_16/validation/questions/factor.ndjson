@@ -1,0 +1,6 @@
+{"id":"16-validation-factor-0001","modulus_bits":16,"task":"factor","input":{"a":null,"b":null,"c":"35909"}}
+{"id":"16-validation-factor-0002","modulus_bits":16,"task":"factor","input":{"a":null,"b":null,"c":"33389"}}
+{"id":"16-validation-factor-0003","modulus_bits":16,"task":"factor","input":{"a":null,"b":null,"c":"40633"}}
+{"id":"16-validation-factor-0004","modulus_bits":16,"task":"factor","input":{"a":null,"b":null,"c":"43139"}}
+{"id":"16-validation-factor-0005","modulus_bits":16,"task":"factor","input":{"a":null,"b":null,"c":"40723"}}
+{"id":"16-validation-factor-0006","modulus_bits":16,"task":"factor","input":{"a":null,"b":null,"c":"43811"}}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "task": "multiply",
+  "input_fields": [
+    "a",
+    "b"
+  ],
+  "target_field": "c",
+  "source": "synthetic",
+  "profiles": {
+    "32": {
+      "prime_bits": 16,
+      "seed": 32,
+      "splits": {
+        "validation": {
+          "count": 256,
+          "questions": "rsa_32/validation/questions/multiply.ndjson",
+          "questions_sha256": "ae79cb51eff94b77d9ec245385f694b06654d317bcc225538664582edf506e93",
+          "answer_keys": "rsa_32/validation/answer_keys/multiply.ndjson",
+          "answer_keys_sha256": "42486d44e281bafcd41613c280621f05d644d37f195411801166226829eb431c"
+        },
+        "test": {
+          "count": 256,
+          "questions": "rsa_32/test/questions/multiply.ndjson",
+          "questions_sha256": "d89e50126c90b550a482ffd9a745061acac96c61df9027631c4666dca9fec087",
+          "answer_keys": "rsa_32/test/answer_keys/multiply.ndjson",
+          "answer_keys_sha256": "3b09c6f9ba077384d00bac5926bdf794978ec2499b72fa6ab10e1c4550985808"
+        }
+      }
+    },
+    "64": {
+      "prime_bits": 32,
+      "seed": 64,
+      "splits": {
+        "validation": {
+          "count": 256,
+          "questions": "rsa_64/validation/questions/multiply.ndjson",
+          "questions_sha256": "d731f153bce82f24b14a8f32e582d17faa441648b4422b6a1e9a230696862c31",
+          "answer_keys": "rsa_64/validation/answer_keys/multiply.ndjson",
+          "answer_keys_sha256": "7f08ab0e5a9b6810507097a857221a4e10b320ca2a69f995a8b2ff846e46b6e7"
+        },
+        "test": {
+          "count": 256,
+          "questions": "rsa_64/test/questions/multiply.ndjson",
+          "questions_sha256": "25807bbb1b5c44f9eeb5ab81c2fb4db6625801d16650e92f0c9d6a566683837b",
+          "answer_keys": "rsa_64/test/answer_keys/multiply.ndjson",
+          "answer_keys_sha256": "8e5817b05002960d7c15ac18a365e6ecceb9b8527304bc08906764730e1033cb"
+        }
+      }
+    }
+  }
+}

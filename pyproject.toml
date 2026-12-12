@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurorsa"
+version = "0.1.0"
+description = "Small-integer neural arithmetic research prototype"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "filelock>=3.13,<5",
+    "numpy>=1.26,<3",
+    "pydantic>=2.7,<3",
+    "safetensors>=0.5,<1",
+    "torch>=2.6,<3",
+    "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.27,<1", "pytest>=8,<10"]
+
+[project.scripts]
+neurorsa = "neurorsa.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["neurorsa*"]
+
+[tool.setuptools.package-data]
+neurorsa = ["static/*.html", "static/*.css", "static/*.js"]

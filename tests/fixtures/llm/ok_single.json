@@ -1,0 +1,5 @@
+{
+  "content": "{\"changed_key\": \"hidden\", \"after_value\": 64, \"hypothesis\": \"提高 hidden 至 64 以增強表徵能力，改善主要指標。\"}",
+  "finish_reason": "stop",
+  "http_status": 200
+}

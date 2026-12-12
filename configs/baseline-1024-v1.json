@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "shape-spec",
+  "note": "訓練基底規格（2026-12-09 由 Jack 指定）。此檔是規格紀錄，不經 train 子命令讀取；CLI 用 tools/baseline_run.sh，Studio 表單預設已同步為 trainable 那組。",
+  "measured_on": "1× RTX 5070 Ti 15.9 GiB, bf16 autocast, AdamW, seq 33, batch 16",
+  "bytes_per_param_peak": 27.5,
+  "trainable": {
+    "model": { "kind": "looped", "hidden": 1024, "heads": 128, "blocks": 32, "loops": 8, "modulus_bits": 16 },
+    "head_dim": 8,
+    "parameters": 404111364,
+    "forward_executions": 256,
+    "precision": "bf16",
+    "batch_size": 16,
+    "peak_vram_gib": 10.47,
+    "seconds_per_step": 0.909,
+    "steps_per_hour": 3962,
+    "batch_size_ceiling": 16,
+    "batch_32": "CUDA OOM（實測）",
+    "batch_64": "CUDA OOM（實測）"
+  },
+  "requested_by_user": {
+    "model": { "kind": "looped", "hidden": 1024, "heads": 128, "blocks": 128, "loops": 8, "modulus_bits": 16 },
+    "parameters": 1613152260,
+    "forward_executions": 1024,
+    "estimated_peak_vram_gib": 42.2,
+    "estimated_seconds_per_step_batch16": 3.4,
+    "single_card": "不可能：15.9 GiB 卡放不下（27.5 B/param 實測外推）",
+    "with_gradient_checkpointing_gib": 25.8,
+    "requires": "跨卡分嶂（FSDP，4×15.9 GiB）+ gradient checkpointing；訓練迴路在 neurorsa/training.py，屬 program.md 凍結面，需人類授權才動",
+    "inference_16bit_gib_estimate": 3.07
+  },
+  "single_card_alternative": {
+    "model": { "kind": "looped", "hidden": 1024, "heads": 128, "blocks": 16, "loops": 8, "modulus_bits": 16 },
+    "parameters": 202604548,
+    "batch_size": 64,
+    "peak_vram_gib": 12.33,
+    "seconds_per_step": 0.517,
+    "steps_per_hour": 6959
+  }
+}

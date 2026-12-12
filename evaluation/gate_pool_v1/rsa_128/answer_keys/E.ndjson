@@ -1,0 +1,3 @@
+{"id":"gate-128-E-1","label":"RSA","target":{"a":"11691462730330767733","b":"16155765571763597333","c":"188884531062235044542548592991761256089"},"negative_reason":null,"negative_evidence":null}
+{"id":"gate-128-E-2","label":"RSA","target":{"a":"12028069674403714699","b":"16635817033025221489","c":"200096766363859446935080874938839966811"},"negative_reason":null,"negative_evidence":null}
+{"id":"gate-128-E-3","label":"RSA","target":{"a":"14514649460375208983","b":"15200204009248313089","c":"220625632920429115670867364088589278487"},"negative_reason":null,"negative_evidence":null}

@@ -1,0 +1,5 @@
+{
+  "content": "{\"changed_key\": \"hidden\", \"after_value\": 512, \"hypothesis\": \"超過 baseline hidden 兩倍約束。\"}",
+  "finish_reason": "stop",
+  "http_status": 200
+}
